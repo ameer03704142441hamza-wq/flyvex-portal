@@ -1,13 +1,13 @@
 """
-AL-AMEER GLOBAL TOUR AND TRAVELS — Public B2C Travel Website & Closed-Loop Sub-Agent Portal
+Flyvex — 100% Dedicated Public B2C Travel Website (Powered by AL-AMEER GLOBAL TOUR AND TRAVELS)
 Office: Shop No 1, Hanif Park Chowk, Badami Bagh, Lahore, Pakistan
 
 Ultra-lightweight stack ONLY:
 - FastAPI + Uvicorn
 - httpx.AsyncClient (connects securely to Owner Command Center Bridge via X-Bridge-Secret)
-- SQLite (local B2C client accounts, OTP resets, and local booking mirror)
+- SQLite (B2C client accounts, password-reset OTPs, local booking mirror & Umrah/Visa/Package inquiries)
 - Vanilla HTML/CSS/JS (index.html)
-- Zero Selenium, Zero Chrome, Zero heavy frameworks (runs smoothly on 4GB RAM & Render free tier)
+- ZERO B2B Agent endpoints/UI, ZERO Dummy Tickets, ZERO Selenium/Chrome
 """
 
 import hashlib
@@ -24,53 +24,55 @@ import httpx
 import uvicorn
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE_DIR, "b2c_portal.db")
+DB_PATH = os.path.join(BASE_DIR, "flyvex_b2c.db")
 
 OWNER_BRIDGE_URL = os.environ.get("OWNER_BRIDGE_URL", "https://al-ameer-global-owner.onrender.com").rstrip("/")
 BRIDGE_SECRET = os.environ.get("BRIDGE_SECRET", "").strip()
 GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID", "").strip()
 AGENCY_WHATSAPP = os.environ.get("AGENCY_WHATSAPP", "923001110101").strip()
+AGENCY_CALL = os.environ.get("AGENCY_CALL", "+92 300 1110101").strip()
+USD_EXCHANGE_RATE = float(os.environ.get("USD_EXCHANGE_RATE", "278.5"))
 
 CLIENT_SESSION_TTL = 7 * 24 * 3600
 ACTIVE_CLIENT_SESSIONS: dict[str, dict[str, Any]] = {}
-ACTIVE_AGENT_PROXY_SESSIONS: dict[str, dict[str, Any]] = {}
 
 DEFAULT_PAYMENT_ACCOUNTS = [
-    {"provider": "Faysal Bank", "account_title": "AL-AMEER GLOBAL TOUR AND TRAVELS", "account_number": "Contact Lahore Desk", "iban_or_branch": "Badami Bagh Branch, Lahore"},
-    {"provider": "UBL", "account_title": "AL-AMEER GLOBAL TOUR AND TRAVELS", "account_number": "Contact Lahore Desk", "iban_or_branch": "Lahore Main"},
-    {"provider": "NayaPay", "account_title": "AL-AMEER GLOBAL TOUR AND TRAVELS", "account_number": "Contact Lahore Desk", "iban_or_branch": "Instant Raast Transfer"},
-    {"provider": "JazzCash", "account_title": "AL-AMEER GLOBAL TOUR AND TRAVELS", "account_number": "Contact Lahore Desk", "iban_or_branch": "Instant Mobile Wallet"},
+    {"provider": "Faysal Bank", "account_title": "AL-AMEER GLOBAL TOUR AND TRAVELS", "account_number": "Contact 24/7 Desk", "iban_or_branch": "Badami Bagh Branch, Lahore"},
+    {"provider": "UBL", "account_title": "AL-AMEER GLOBAL TOUR AND TRAVELS", "account_number": "Contact 24/7 Desk", "iban_or_branch": "Lahore Main"},
+    {"provider": "NayaPay", "account_title": "AL-AMEER GLOBAL TOUR AND TRAVELS", "account_number": "Contact 24/7 Desk", "iban_or_branch": "Instant Raast Transfer"},
+    {"provider": "JazzCash", "account_title": "AL-AMEER GLOBAL TOUR AND TRAVELS", "account_number": "Contact 24/7 Desk", "iban_or_branch": "Instant Mobile Wallet"},
 ]
 
 DEFAULT_PROMO_BANNERS = [
     {
         "id": 1,
-        "title": "Lahore to Jeddah & Dubai Special Group Fares Live!",
-        "subtitle": "Book direct flights & Umrah tickets with instant 15-min seat hold & zero hidden fees.",
-        "coupon_code": "ALAMEER1500",
+        "title": "Lahore to Jeddah & Dubai Direct Flights",
+        "subtitle": "Zero hidden fees • 24/7 Lahore support • Instant 15-minute seat hold.",
+        "coupon_code": "FLYVEX1500",
         "discount_pkr": 1500,
-        "badge_text": "HOT DEAL",
+        "badge_text": "EXCLUSIVE OFFER",
     },
     {
         "id": 2,
-        "title": "Pay Easily via Faysal Bank, UBL, NayaPay or JazzCash",
-        "subtitle": "Upload payment receipt or confirm via 24/7 WhatsApp Lahore Desk.",
-        "coupon_code": "LAHORE247",
-        "discount_pkr": 1000,
-        "badge_text": "24/7 SUPPORT",
+        "title": "Umrah & Global Visa Packages — All Inclusive",
+        "subtitle": "Economy, 3-Star & 5-Star Makkah/Madinah hotels + fast UAE, Saudi, UK & Schengen visas.",
+        "coupon_code": "UMRAH2026",
+        "discount_pkr": 2000,
+        "badge_text": "UMRAH & VISAS",
     },
-]
-
-FEATURED_GULF_DEALS = [
-    {"origin": "LHE", "destination": "DXB", "city": "Dubai", "airline": "Airblue", "flight_number": "PA-410", "price": 54900, "baggage": "30kg + 7kg", "refundable": False, "duration": "3h 25m"},
-    {"origin": "LHE", "destination": "JED", "city": "Jeddah (Umrah)", "airline": "Saudia", "flight_number": "SV-735", "price": 94500, "baggage": "30kg + 7kg", "refundable": True, "duration": "5h 15m"},
-    {"origin": "LHE", "destination": "RUH", "city": "Riyadh", "airline": "Flynas", "flight_number": "XY-318", "price": 78500, "baggage": "25kg + 7kg", "refundable": False, "duration": "4h 35m"},
-    {"origin": "LHE", "destination": "AUH", "city": "Abu Dhabi", "airline": "Etihad", "flight_number": "EY-244", "price": 62500, "baggage": "30kg + 7kg", "refundable": True, "duration": "3h 30m"},
+    {
+        "id": 3,
+        "title": "Pay Locally via Faysal Bank, UBL, NayaPay or JazzCash",
+        "subtitle": "Upload your payment TID/receipt online or pay cash at our Lahore office.",
+        "coupon_code": "PKPAY1000",
+        "discount_pkr": 1000,
+        "badge_text": "EASY PAYMENTS",
+    },
 ]
 
 
 def _hash_pw(pw: str) -> str:
-    return hashlib.pbkdf2_hmac("sha256", pw.encode("utf-8"), b"alameer_b2c_client_v1", 100_000).hex()
+    return hashlib.pbkdf2_hmac("sha256", pw.encode("utf-8"), b"flyvex_b2c_client_v1", 100_000).hex()
 
 
 def get_db() -> sqlite3.Connection:
@@ -107,12 +109,10 @@ def init_db() -> None:
     """)
 
     cur.execute("""
-        CREATE TABLE IF NOT EXISTS portal_bookings (
+        CREATE TABLE IF NOT EXISTS b2c_bookings (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             booking_ref TEXT NOT NULL UNIQUE,
-            source TEXT NOT NULL DEFAULT 'B2C',
             client_email TEXT NOT NULL DEFAULT '',
-            agent_id TEXT NOT NULL DEFAULT '',
             airline TEXT NOT NULL DEFAULT '',
             flight_number TEXT NOT NULL DEFAULT '',
             route TEXT NOT NULL DEFAULT '',
@@ -132,7 +132,7 @@ def init_db() -> None:
     """)
 
     cur.execute("""
-        CREATE TABLE IF NOT EXISTS portal_inquiries (
+        CREATE TABLE IF NOT EXISTS b2c_inquiries (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             inquiry_type TEXT NOT NULL,
             full_name TEXT NOT NULL,
@@ -148,115 +148,21 @@ def init_db() -> None:
 
 
 init_db()
-app = FastAPI(title="AL-AMEER GLOBAL — Public B2C Travel Website & Sub-Agent Portal")
+app = FastAPI(title="Flyvex — Travel Bookings Made Easy (AL-AMEER GLOBAL)")
 
 
-def _bridge_headers(agent_token: str = "") -> dict[str, str]:
+def _bridge_headers() -> dict[str, str]:
     hdrs = {"Content-Type": "application/json", "Accept": "application/json"}
     if BRIDGE_SECRET:
         hdrs["X-Bridge-Secret"] = BRIDGE_SECRET
-    if agent_token:
-        hdrs["Authorization"] = f"Bearer {agent_token}"
     return hdrs
 
 
-def _build_fare_families(base_price: int, baggage: str, refundable: bool) -> list[dict[str, Any]]:
-    return [
-        {
-            "family": "Lite",
-            "label": "Lite / Basic",
-            "price": base_price,
-            "baggage": baggage or "7kg Cabin + 20kg Checked",
-            "refundable": bool(refundable),
-            "change_fee": "Airline Rules Apply",
-            "seat_selection": "Standard",
-            "badge": "Lowest Fare",
-        },
-        {
-            "family": "Value",
-            "label": "Value / Standard",
-            "price": base_price + 4500,
-            "baggage": "7kg Cabin + 30kg Checked",
-            "refundable": True,
-            "change_fee": "1 Free Date Change",
-            "seat_selection": "Included",
-            "badge": "Most Popular",
-        },
-        {
-            "family": "Flex",
-            "label": "Flex / Extra",
-            "price": base_price + 11000,
-            "baggage": "7kg Cabin + 40kg Checked",
-            "refundable": True,
-            "change_fee": "Unlimited Changes & Priority Refund",
-            "seat_selection": "Priority Front Seat",
-            "badge": "Full Flexibility",
-        },
-    ]
-
-
-def _build_fallback_schedule_offers(
-    origin: str,
-    destination: str,
-    depart_date: str,
-    cabin: str,
-    is_agent: bool = False,
-) -> list[dict[str, Any]]:
-    """
-    Lightweight reference schedule used ONLY if Owner Bridge has no live FlyEasy key
-    or Group Deal configured yet, clearly labeled as Indicative Fare.
-    """
-    o = (origin or "LHE").upper()
-    d = (destination or "JED").upper()
-    cabin_mult = {"Economy": 1.0, "Economy Plus": 1.18, "Business": 2.35, "First": 3.4}.get(cabin, 1.0)
-    agent_disc = 1000 if is_agent else 0
-
-    templates = [
-        ("Airblue", "PA", "PA-410", "02:15", "05:40", "3h 25m", 0, "Non-Stop Direct Flight", "30 KG + 7 KG", False, 56500),
-        ("PIA", "PK", "PK-759", "06:30", "11:45", "5h 15m", 0, "Non-Stop Direct Flight", "35 KG + 7 KG", True, 88900),
-        ("Saudia", "SV", "SV-735", "11:20", "16:30", "5h 10m", 0, "Non-Stop Direct Flight", "30 KG + 7 KG", True, 94500),
-        ("Etihad Airways", "EY", "EY-244", "15:10", "22:45", "7h 35m", 1, "2h 30m layover in AUH", "30 KG + 7 KG", True, 82400),
-        ("Emirates", "EK", "EK-625", "20:05", "03:20", "7h 15m", 1, "2h 15m layover in DXB", "30 KG + 7 KG", True, 91200),
-        ("Qatar Airways", "QR", "QR-629", "03:40", "11:55", "8h 15m", 1, "2h 45m layover in DOH", "30 KG + 7 KG", True, 86800),
-        ("Flynas", "XY", "XY-318", "23:10", "03:45", "4h 35m", 0, "Non-Stop Direct Flight", "25 KG + 7 KG", False, 74900),
-        ("Air Arabia", "G9", "G9-551", "09:00", "17:20", "8h 20m", 2, "1h 50m in SHJ • 1h 30m in RUH", "20 KG + 7 KG", False, 69500),
-    ]
-
-    offers = []
-    for idx, (al, code, fno, dep, arr, dur, stops, layover, bag, ref, base_pkr) in enumerate(templates):
-        price = max(15000, int(round(base_pkr * cabin_mult)) - agent_disc)
-        offers.append(
-            {
-                "id": f"REF-{code}-{idx+1}",
-                "provider": "AL-AMEER Reference Fare" if not is_agent else "Agent B2B Net Reference",
-                "is_group_deal": idx == 2,
-                "airline": al,
-                "airline_code": code,
-                "flight_number": fno,
-                "from_iata": o,
-                "to_iata": d,
-                "depart_date": depart_date,
-                "depart_time": dep,
-                "arrive_time": arr,
-                "duration": dur,
-                "stops": stops,
-                "layover_details": layover,
-                "cabin": cabin,
-                "baggage": bag,
-                "refundable": ref,
-                "currency": "PKR",
-                "price": price,
-                "sell_fare": price,
-                "fare_families": _build_fare_families(price, bag, ref),
-            }
-        )
-    offers.sort(key=lambda x: x["price"])
-    return offers
-
-
-# ==================== PAGES & STATIC ====================
+# ==================== PAGES, SEO ROUTES & STATIC ====================
 @app.get("/", response_class=HTMLResponse)
-def home_page():
+@app.get("/tickets/{route_slug}", response_class=HTMLResponse)
+def home_page(route_slug: Optional[str] = None):
+    """Serve Flyvex B2C homepage and SEO popular route landing URLs (/tickets/lahore-to-jeddah, etc.)."""
     with open(os.path.join(BASE_DIR, "index.html"), "r", encoding="utf-8") as f:
         return HTMLResponse(content=f.read())
 
@@ -272,7 +178,7 @@ def serve_logo():
 # ==================== PUBLIC CONFIG (BRIDGED FROM OWNER HUB) ====================
 @app.get("/api/public/config")
 async def api_public_config():
-    """Fetch active promo banners, group deals, and Faysal Bank/UBL/NayaPay/JazzCash accounts from Owner Bridge."""
+    """Fetch active promo banners, Owner Group Deals, and Faysal Bank/UBL/NayaPay/JazzCash checkout accounts."""
     promo_banners = DEFAULT_PROMO_BANNERS
     payment_accounts = DEFAULT_PAYMENT_ACCOUNTS
     group_deals: list[dict[str, Any]] = []
@@ -296,88 +202,97 @@ async def api_public_config():
 
     return {
         "ok": True,
+        "brand": "Flyvex",
         "agency": {
             "name": "AL-AMEER GLOBAL TOUR AND TRAVELS",
             "address": "Shop No 1, Hanif Park Chowk, Badami Bagh, Lahore, Pakistan",
             "whatsapp": AGENCY_WHATSAPP,
-            "hours": "Open 24/7 — Instant Ticketing, Umrah & Visas",
+            "call": AGENCY_CALL,
+            "hours": "Open 24/7 — Instant Ticketing, Umrah & Global Visas",
         },
+        "usd_rate": USD_EXCHANGE_RATE,
         "google_client_id": GOOGLE_CLIENT_ID,
         "bridge_connected": bridge_connected,
         "promo_banners": promo_banners,
         "payment_accounts": payment_accounts,
         "group_deals": group_deals,
-        "featured_deals": FEATURED_GULF_DEALS,
     }
 
 
-# ==================== FLIGHT SEARCH (BRIDGED + SASTATICKET ENRICHED) ====================
+# ==================== LIVE B2C FLIGHT SEARCH (ZERO DUMMY TICKETS) ====================
 @app.post("/api/flights/search")
-async def api_public_flights_search(
-    payload: dict,
-    x_agent_session: Optional[str] = Header(default=None, alias="X-Agent-Session"),
-):
-    origin = (payload.get("origin") or "LHE").strip().upper()
-    destination = (payload.get("destination") or "JED").strip().upper()
+async def api_b2c_flights_search(payload: dict):
+    """
+    100% B2C Retail Flight Search via Owner Bridge (`/api/bridge/flights/search`).
+    ZERO DUMMY TICKETS: Returns only real FlyEasy Official API fares and Owner Group Deals.
+    """
+    origin = (payload.get("origin") or "LHE").strip().upper()[:3]
+    destination = (payload.get("destination") or "JED").strip().upper()[:3]
     depart_date = (payload.get("departure_date") or "").strip()
     return_date = (payload.get("return_date") or "").strip()
     cabin = (payload.get("cabin") or "Economy").strip()
     trip_type = (payload.get("trip_type") or "one_way").strip()
+    direct_only = bool(payload.get("direct_only", False))
     passengers = payload.get("passengers") or {
         "adults": int(payload.get("adults") or 1),
         "children": int(payload.get("children") or 0),
         "infants": int(payload.get("infants") or 0),
     }
 
-    agent_sess = ACTIVE_AGENT_PROXY_SESSIONS.get((x_agent_session or "").strip())
-    is_agent = bool(agent_sess and time.time() < agent_sess["expires_at"])
-    owner_agent_token = agent_sess["owner_agent_token"] if is_agent else ""
+    if not OWNER_BRIDGE_URL or not BRIDGE_SECRET:
+        return {
+            "ok": True,
+            "bridge_connected": False,
+            "results": [],
+            "message": "Live flight inventory is connecting — please contact our 24/7 WhatsApp desk for instant confirmed fares.",
+        }
 
-    results: list[dict[str, Any]] = []
-    source_mode = "indicative"
-    bridge_msg = ""
+    try:
+        async with httpx.AsyncClient(timeout=15.0) as client:
+            r = await client.post(
+                f"{OWNER_BRIDGE_URL}/api/bridge/flights/search",
+                headers=_bridge_headers(),
+                json={
+                    "origin": origin,
+                    "destination": destination,
+                    "departure_date": depart_date,
+                    "return_date": return_date,
+                    "cabin": cabin,
+                    "trip_type": trip_type,
+                    "passengers": passengers,
+                },
+            )
+        if r.status_code != 200:
+            return {
+                "ok": True,
+                "bridge_connected": False,
+                "results": [],
+                "message": f"Live fare server returned HTTP {r.status_code}. Please try again or tap 24/7 WhatsApp.",
+            }
+        data = r.json()
+        results = data.get("results") or []
+        if direct_only:
+            results = [f for f in results if int(f.get("stops") or 0) == 0]
+        return {
+            "ok": True,
+            "bridge_connected": True,
+            "results": results,
+            "message": data.get("message") or (
+                f"Found {len(results)} live flight(s) from {origin} to {destination}."
+                if results
+                else f"No live seats available for {origin} → {destination} on {depart_date}. Try another date or message our 24/7 WhatsApp desk."
+            ),
+        }
+    except Exception as exc:
+        return {
+            "ok": True,
+            "bridge_connected": False,
+            "results": [],
+            "message": f"Unable to reach live fare server right now ({str(exc)[:80]}). Please try again shortly.",
+        }
 
-    if OWNER_BRIDGE_URL and BRIDGE_SECRET:
-        try:
-            async with httpx.AsyncClient(timeout=15.0) as client:
-                r = await client.post(
-                    f"{OWNER_BRIDGE_URL}/api/bridge/flights/search",
-                    headers=_bridge_headers(owner_agent_token),
-                    json={
-                        "origin": origin,
-                        "destination": destination,
-                        "departure_date": depart_date,
-                        "return_date": return_date,
-                        "cabin": cabin,
-                        "trip_type": trip_type,
-                        "passengers": passengers,
-                    },
-                )
-            if r.status_code == 200:
-                data = r.json()
-                results = data.get("results") or []
-                bridge_msg = data.get("message") or ""
-                if results:
-                    source_mode = "live_bridge"
-        except Exception as exc:
-            bridge_msg = f"Owner Bridge unreachable ({str(exc)[:80]})"
 
-    if not results:
-        results = _build_fallback_schedule_offers(origin, destination, depart_date, cabin, is_agent=is_agent)
-        if not bridge_msg:
-            bridge_msg = "Showing live-ready schedule fares (Connect FlyEasy Official API key in Owner Hub for real-time PNR inventory)."
-
-    return {
-        "ok": True,
-        "pricing_mode": "AGENT" if is_agent else "B2C",
-        "agent_id": agent_sess["agent"]["agent_id"] if is_agent else "",
-        "source_mode": source_mode,
-        "results": results,
-        "message": bridge_msg,
-    }
-
-
-# ==================== B2C CLIENT AUTH (GOOGLE + EMAIL/MOBILE + OTP RESET) ====================
+# ==================== B2C CLIENT AUTH (SIGN UP / SIGN IN / FORGOT OTP / GOOGLE) ====================
 @app.post("/api/client/signup")
 def api_client_signup(payload: dict):
     full_name = (payload.get("full_name") or "").strip()
@@ -416,7 +331,9 @@ def api_client_login(payload: dict):
     email = (payload.get("email") or "").strip().lower()
     password = (payload.get("password") or "").strip()
     conn = get_db()
-    row = conn.execute("SELECT full_name, email, mobile, password_hash FROM b2c_clients WHERE email = ?", (email,)).fetchone()
+    row = conn.execute(
+        "SELECT full_name, email, mobile, password_hash FROM b2c_clients WHERE email = ?", (email,)
+    ).fetchone()
     conn.close()
     if not row or _hash_pw(password) != row["password_hash"]:
         raise HTTPException(status_code=401, detail="Invalid email or password")
@@ -437,7 +354,7 @@ def api_client_login(payload: dict):
 
 @app.post("/api/client/google")
 async def api_client_google_login(payload: dict):
-    """Verify Google Identity Services ID token (via Google tokeninfo endpoint) and sign in/create B2C client."""
+    """Verify Google Identity Services ID token and sign in/create B2C client."""
     credential = (payload.get("credential") or "").strip()
     if not credential:
         raise HTTPException(status_code=400, detail="Google credential token is required")
@@ -493,7 +410,7 @@ def api_client_forgot_password(payload: dict):
     row = conn.execute("SELECT id FROM b2c_clients WHERE email = ?", (email,)).fetchone()
     if not row:
         conn.close()
-        raise HTTPException(status_code=404, detail="No client account found for this email")
+        raise HTTPException(status_code=404, detail="No account found for this email")
     otp_code = f"{secrets.randbelow(900000) + 100000}"
     conn.execute(
         "INSERT INTO b2c_password_resets (email, otp_code, expires_at) VALUES (?, ?, ?)",
@@ -503,8 +420,8 @@ def api_client_forgot_password(payload: dict):
     conn.close()
     return {
         "ok": True,
-        "message": f"6-digit reset OTP generated for {email} (valid for 10 minutes).",
-        "demo_otp_preview": otp_code,
+        "message": f"6-digit reset OTP generated for {email} (valid 10 minutes).",
+        "otp_preview": otp_code,
     }
 
 
@@ -530,58 +447,16 @@ def api_client_reset_password(payload: dict):
     return {"ok": True, "message": "Password updated successfully! You can now sign in."}
 
 
-# ==================== CLOSED-LOOP SUB-AGENT LOGIN (OWNER-ISSUED ONLY) ====================
-@app.post("/api/agent/login")
-async def api_agent_portal_login(payload: dict):
-    """Strictly authenticates Owner-issued Agent ID (e.g. AAG-01) + Password via Owner Bridge."""
-    agent_id = (payload.get("agent_id") or "").strip().upper()
-    password = (payload.get("password") or "").strip()
-    if not agent_id or not password:
-        raise HTTPException(status_code=400, detail="Agent ID and Password are required")
-    if not OWNER_BRIDGE_URL or not BRIDGE_SECRET:
-        raise HTTPException(
-            status_code=503,
-            detail="Owner Bridge not configured yet. Set OWNER_BRIDGE_URL and BRIDGE_SECRET in environment variables.",
-        )
-
-    try:
-        async with httpx.AsyncClient(timeout=12.0) as client:
-            r = await client.post(
-                f"{OWNER_BRIDGE_URL}/api/bridge/agent-login",
-                headers=_bridge_headers(),
-                json={"agent_id": agent_id, "password": password},
-            )
-    except Exception as exc:
-        raise HTTPException(status_code=502, detail=f"Unable to reach Owner Command Center Bridge: {str(exc)[:120]}")
-
-    if r.status_code != 200:
-        try:
-            detail = r.json().get("detail") or "Invalid Agent ID or Password"
-        except Exception:
-            detail = "Invalid Agent ID or Password"
-        raise HTTPException(status_code=r.status_code, detail=detail)
-
-    data = r.json()
-    proxy_tok = f"agp_{secrets.token_urlsafe(24)}"
-    ACTIVE_AGENT_PROXY_SESSIONS[proxy_tok] = {
-        "owner_agent_token": data["agent_token"],
-        "agent": data["agent"],
-        "expires_at": time.time() + int(data.get("expires_in") or 28800),
-    }
-    return {"ok": True, "agent_session": proxy_tok, "agent": data["agent"]}
-
-
-# ==================== BOOKINGS (B2C + AGENT -> SYNCED TO OWNER BRIDGE) ====================
+# ==================== B2C BOOKINGS & INQUIRIES ====================
 @app.post("/api/bookings")
-async def api_create_portal_booking(
+async def api_create_b2c_booking(
     payload: dict,
     authorization: Optional[str] = Header(default=None),
-    x_agent_session: Optional[str] = Header(default=None, alias="X-Agent-Session"),
 ):
     contact_name = (payload.get("contact_name") or "").strip()
     contact_phone = (payload.get("contact_phone") or "").strip()
     if not contact_name or not contact_phone:
-        raise HTTPException(status_code=400, detail="Passenger / Contact Name and Mobile/WhatsApp are required")
+        raise HTTPException(status_code=400, detail="Passenger Name and Mobile/WhatsApp are required")
 
     client_email = (payload.get("contact_email") or "").strip().lower()
     if authorization and authorization.startswith("Bearer "):
@@ -590,13 +465,7 @@ async def api_create_portal_booking(
         if csess:
             client_email = csess["email"]
 
-    agent_sess = ACTIVE_AGENT_PROXY_SESSIONS.get((x_agent_session or "").strip())
-    is_agent = bool(agent_sess and time.time() < agent_sess["expires_at"])
-    source = "AGENT" if is_agent else "B2C"
-    agent_id = agent_sess["agent"]["agent_id"] if is_agent else ""
-    owner_agent_token = agent_sess["owner_agent_token"] if is_agent else ""
-
-    booking_ref = f"AAG-{secrets.token_hex(3).upper()}"
+    booking_ref = f"FVX-{secrets.token_hex(3).upper()}"
     synced_to_owner = 0
 
     if OWNER_BRIDGE_URL and BRIDGE_SECRET:
@@ -604,7 +473,7 @@ async def api_create_portal_booking(
             async with httpx.AsyncClient(timeout=14.0) as client:
                 r = await client.post(
                     f"{OWNER_BRIDGE_URL}/api/bridge/bookings",
-                    headers=_bridge_headers(owner_agent_token),
+                    headers=_bridge_headers(),
                     json=payload,
                 )
             if r.status_code == 200:
@@ -619,16 +488,14 @@ async def api_create_portal_booking(
 
     conn = get_db()
     conn.execute(
-        """INSERT INTO portal_bookings
-           (booking_ref, source, client_email, agent_id, airline, flight_number, route, travel_date, fare_family,
+        """INSERT INTO b2c_bookings
+           (booking_ref, client_email, airline, flight_number, route, travel_date, fare_family,
             passengers_json, contact_name, contact_phone, contact_email, total_price_pkr,
             payment_method, payment_tid, status, synced_to_owner)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         (
             booking_ref,
-            source,
             client_email,
-            agent_id,
             str(payload.get("airline") or ""),
             str(payload.get("flight_number") or ""),
             str(payload.get("route") or ""),
@@ -651,8 +518,6 @@ async def api_create_portal_booking(
     return {
         "ok": True,
         "booking_ref": booking_ref,
-        "source": source,
-        "agent_id": agent_id,
         "status": status,
         "synced_to_owner": bool(synced_to_owner),
     }
@@ -661,21 +526,21 @@ async def api_create_portal_booking(
 @app.get("/api/bookings/my")
 def api_my_bookings(
     authorization: Optional[str] = Header(default=None),
-    x_agent_session: Optional[str] = Header(default=None, alias="X-Agent-Session"),
-    phone: str = "",
+    query: str = "",
 ):
+    """Search B2C bookings by signed-in account, Booking Ref, or Mobile/WhatsApp number."""
     conn = get_db()
-    agent_sess = ACTIVE_AGENT_PROXY_SESSIONS.get((x_agent_session or "").strip())
-    if agent_sess and time.time() < agent_sess["expires_at"]:
+    q = (query or "").strip()
+    if q:
         rows = [
             dict(r)
             for r in conn.execute(
-                "SELECT * FROM portal_bookings WHERE agent_id = ? ORDER BY id DESC LIMIT 50",
-                (agent_sess["agent"]["agent_id"],),
+                "SELECT * FROM b2c_bookings WHERE UPPER(booking_ref) = UPPER(?) OR contact_phone LIKE ? ORDER BY id DESC LIMIT 25",
+                (q, f"%{q}%"),
             ).fetchall()
         ]
         conn.close()
-        return {"ok": True, "mode": "AGENT", "bookings": rows}
+        return {"ok": True, "bookings": rows}
 
     if authorization and authorization.startswith("Bearer "):
         ctok = authorization.split(" ", 1)[1].strip()
@@ -684,31 +549,20 @@ def api_my_bookings(
             rows = [
                 dict(r)
                 for r in conn.execute(
-                    "SELECT * FROM portal_bookings WHERE client_email = ? ORDER BY id DESC LIMIT 50",
+                    "SELECT * FROM b2c_bookings WHERE client_email = ? ORDER BY id DESC LIMIT 50",
                     (csess["email"],),
                 ).fetchall()
             ]
             conn.close()
-            return {"ok": True, "mode": "B2C", "bookings": rows}
-
-    if phone.strip():
-        rows = [
-            dict(r)
-            for r in conn.execute(
-                "SELECT * FROM portal_bookings WHERE contact_phone LIKE ? ORDER BY id DESC LIMIT 20",
-                (f"%{phone.strip()}%",),
-            ).fetchall()
-        ]
-        conn.close()
-        return {"ok": True, "mode": "LOOKUP", "bookings": rows}
+            return {"ok": True, "bookings": rows}
 
     conn.close()
-    return {"ok": True, "mode": "GUEST", "bookings": []}
+    return {"ok": True, "bookings": []}
 
 
 @app.post("/api/inquiries")
 def api_submit_inquiry(payload: dict):
-    """Handle Umrah Package & Global Visa quote requests cleanly."""
+    """Handle Umrah, Global Visa & Holiday Package quote requests."""
     inq_type = (payload.get("inquiry_type") or "Umrah").strip()
     full_name = (payload.get("full_name") or "").strip()
     phone = (payload.get("phone") or "").strip()
@@ -718,12 +572,12 @@ def api_submit_inquiry(payload: dict):
         raise HTTPException(status_code=400, detail="Full Name and WhatsApp/Mobile are required")
     conn = get_db()
     conn.execute(
-        "INSERT INTO portal_inquiries (inquiry_type, full_name, phone, details, travel_date) VALUES (?, ?, ?, ?, ?)",
+        "INSERT INTO b2c_inquiries (inquiry_type, full_name, phone, details, travel_date) VALUES (?, ?, ?, ?, ?)",
         (inq_type, full_name, phone, details, travel_date),
     )
     conn.commit()
     conn.close()
-    return {"ok": True, "message": f"Your {inq_type} request has been received! Our 24/7 Lahore desk will contact you shortly."}
+    return {"ok": True, "message": f"Your {inq_type} request has been received! Our 24/7 Flyvex Lahore desk will contact you shortly."}
 
 
 if __name__ == "__main__":

@@ -3,265 +3,268 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AL-AMEER GLOBAL TOUR AND TRAVELS — Cheap Flights, Umrah &amp; Global Visas</title>
+  <title>Flyvex — Travel Bookings Made Easy | Flights, Umrah, Visas &amp; Packages</title>
+  <meta name="description" content="Book cheap flights, Umrah packages, and global visas with Flyvex by AL-AMEER GLOBAL TOUR AND TRAVELS Lahore. 24/7 support, 48-hour refunds, Faysal Bank, UBL, NayaPay & JazzCash." />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
-      --navy: #0a1b3d;
-      --navy-dark: #061124;
-      --blue: #0b5ed7;
-      --blue-soft: #eff6ff;
-      --gold: #d4af37;
-      --gold-bright: #f4cd4d;
+      --primary: #1976D2;
+      --primary-dark: #1258a8;
+      --primary-soft: #e8f2fc;
+      --accent: #0d47a1;
       --green: #059669;
       --orange: #d97706;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
+      --bg: #f5f7fa;
+      --white: #ffffff;
+      --text: #1e293b;
       --muted: #64748b;
       --border: #e2e8f0;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; }
-
-    /* TOP NAVBAR */
-    .navbar { background: var(--navy-dark); color: #fff; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; border-bottom: 2px solid var(--gold); position: sticky; top: 0; z-index: 90; }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; cursor: pointer; }
-    .brand img { height: 40px; width: auto; border-radius: 6px; }
-    .brand-txt strong { display: block; font-size: 16px; color: var(--gold-bright); letter-spacing: 0.4px; font-family: Georgia, serif; }
-    .brand-txt small { display: block; font-size: 10.5px; color: #cbd5e1; letter-spacing: 0.6px; }
-    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .nav-btn { background: transparent; border: none; color: #e2e8f0; padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
-    .nav-btn:hover, .nav-btn.active { background: rgba(212, 175, 55, 0.16); color: var(--gold-bright); }
-    .nav-auth { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .btn-client-auth { background: #fff; color: var(--navy); border: none; padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 800; cursor: pointer; }
-    .btn-agent-auth { background: linear-gradient(180deg, #f6d354, #d4a62a); color: #061124; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 900; cursor: pointer; }
-
-    /* AGENT ACTIVE BANNER */
-    .agent-banner { display: none; background: linear-gradient(90deg, #064e3b, #047857); color: #fff; padding: 10px 24px; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; }
-    .agent-banner.show { display: flex; }
-    .agent-calc { display: inline-flex; align-items: center; gap: 8px; background: rgba(0, 0, 0, 0.25); padding: 5px 11px; border-radius: 8px; }
-    .agent-calc input { width: 92px; padding: 4px 7px; border-radius: 6px; border: 1px solid #6ee7b7; background: #fff; color: #0f172a; font-weight: 800; font-size: 12.5px; }
-
-    /* HERO SEARCH SECTION */
-    .hero { background: linear-gradient(135deg, #061124 0%, #0d2b63 60%, #13408f 100%); color: #fff; padding: 26px 20px 36px; }
-    .container { max-width: 1280px; margin: 0 auto; }
-    .hero-title { font-size: 26px; font-weight: 900; margin-bottom: 4px; }
-    .hero-sub { font-size: 13.5px; color: #cbd5e1; margin-bottom: 18px; }
-
-    .search-shell { background: #fff; color: var(--text); border-radius: 14px; padding: 18px 20px; box-shadow: 0 18px 40px rgba(6, 17, 36, 0.35); }
-    .main-tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 14px; flex-wrap: wrap; }
-    .m-tab { border: none; background: #f1f5f9; color: #334155; padding: 9px 16px; border-radius: 9px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
-    .m-tab.active { background: var(--blue); color: #fff; }
-
-    .trip-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
-    .trip-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .tp { border: 1px solid #cbd5e1; background: #fff; color: #334155; padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .tp.active { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
-
-    .search-grid { display: grid; grid-template-columns: 1.5fr auto 1.5fr 1.15fr 1.15fr 1.2fr; gap: 10px; align-items: end; }
-    .fld label { display: block; font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
-    .fld input, .fld select, .fld textarea { width: 100%; padding: 10px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13.5px; font-weight: 700; color: var(--text); background: #fff; outline: none; }
-    .fld input:focus, .fld select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(11, 94, 215, 0.12); }
-    .btn-swap { width: 38px; height: 40px; border-radius: 50%; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 16px; font-weight: 900; cursor: pointer; color: var(--blue); }
-    .btn-search { background: linear-gradient(180deg, #0b5ed7, #084298); color: #fff; border: none; padding: 11px 20px; border-radius: 9px; font-size: 14px; font-weight: 900; cursor: pointer; width: 100%; }
-    .btn-search:hover { filter: brightness(1.07); }
-
-    .pax-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12.5px; }
-    .pax-grp { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .pax-ctrl { display: inline-flex; align-items: center; gap: 6px; background: #f8fafc; border: 1px solid #cbd5e1; padding: 4px 9px; border-radius: 8px; font-weight: 700; }
-    .pax-ctrl button { width: 22px; height: 22px; border: none; border-radius: 5px; background: #e2e8f0; font-weight: 900; cursor: pointer; }
-
-    /* PROMO BANNERS & FEATURED GULF DEALS */
-    .section { max-width: 1280px; margin: 22px auto; padding: 0 20px; }
-    .promo-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; margin-bottom: 18px; }
-    .promo-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-    .promo-card { background: linear-gradient(135deg, #0a1b3d, #163b7a); color: #fff; border-radius: 12px; padding: 16px; border-left: 4px solid var(--gold); display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
-    .promo-badge { display: inline-block; background: var(--gold-bright); color: #061124; font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 999px; width: fit-content; }
-    .coupon-box { background: #fff; border: 1px dashed var(--gold); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-
-    .deals-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-    .deal-card { background: #fff; border: 1px solid var(--border); border-radius: 11px; padding: 14px; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
-    .deal-card:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08); border-color: var(--blue); }
-
-    /* SASTATICKET RESULTS LAYOUT */
-    .results-wrap { display: none; max-width: 1280px; margin: 20px auto 40px; padding: 0 20px; }
-    .results-wrap.show { display: block; }
-    .date-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
-    .date-pill { background: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 9px 6px; text-align: center; cursor: pointer; font-size: 12px; }
-    .date-pill.active { background: var(--blue); color: #fff; border-color: var(--blue); font-weight: 800; }
-    .date-pill strong { display: block; font-size: 12.5px; margin-top: 2px; }
-
-    .sort-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-    .sort-tab { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; cursor: pointer; text-align: left; }
-    .sort-tab.active { border-color: var(--blue); background: var(--blue-soft); box-shadow: inset 0 -3px 0 var(--blue); }
-    .sort-tab small { display: block; font-size: 11px; color: var(--muted); font-weight: 700; }
-    .sort-tab strong { font-size: 14px; color: var(--navy); }
-
-    .results-grid { display: grid; grid-template-columns: 270px 1fr; gap: 16px; align-items: start; }
-    .filter-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 15px; position: sticky; top: 76px; }
-    .flt-sec { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border); }
-    .flt-sec:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-    .flt-sec h4 { font-size: 12px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; letter-spacing: 0.4px; }
-    .chk-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12.5px; margin-bottom: 6px; cursor: pointer; }
-
-    /* RICH FLIGHT CARD */
-    .flight-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); }
-    .flight-card.group-deal { border-left: 4px solid var(--gold); }
-    .fc-main { display: grid; grid-template-columns: 1.15fr 1.6fr 1fr; gap: 14px; align-items: center; }
-    .al-badge { display: inline-flex; align-items: center; gap: 8px; }
-    .al-ico { width: 38px; height: 38px; border-radius: 9px; background: var(--navy); color: var(--gold-bright); font-weight: 900; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
-    .route-mid { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: center; }
-    .route-line { flex: 1; border-top: 2px dashed #cbd5e1; position: relative; margin: 4px 6px; }
-    .fc-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; align-items: center; justify-content: space-between; }
-    .pill { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
-    .p-green { background: #dcfce7; color: #166534; }
-    .p-orange { background: #ffedd5; color: #9a3412; }
-    .p-blue { background: #dbeafe; color: #1e40af; }
-    .p-gold { background: #fef3c7; color: #92400e; }
-
-    /* EXPANDABLE 3 FARE FAMILIES */
-    .families-wrap { display: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
-    .families-wrap.open { display: grid; }
-    .fam-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
-    .fam-card.popular { border-color: var(--blue); background: #eff6ff; }
-    .fam-card ul { list-style: none; font-size: 11.5px; color: #334155; display: flex; flex-direction: column; gap: 4px; }
-
-    /* MODALS & DRAWER */
-    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(6, 17, 36, 0.78); z-index: 200; align-items: center; justify-content: center; padding: 16px; }
-    .modal-bg.open { display: flex; }
-    .modal { background: #fff; width: 100%; max-width: 560px; border-radius: 14px; padding: 20px; max-height: 92vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
-    .modal.wide { max-width: 720px; }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
-    .modal-head h3 { font-size: 17px; color: var(--navy); font-weight: 900; }
-    .btn-x { background: #f1f5f9; border: none; width: 30px; height: 30px; border-radius: 8px; font-size: 16px; cursor: pointer; font-weight: 800; }
-
-    .hold-banner { background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; padding: 10px 12px; border-radius: 9px; font-size: 13px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .pay-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 10px 0; }
-    .pay-opt { border: 1px solid #cbd5e1; border-radius: 9px; padding: 10px; background: #f8fafc; font-size: 12px; cursor: pointer; }
-    .pay-opt.selected { border-color: var(--blue); background: var(--blue-soft); }
-
-    .toast { display: none; position: fixed; bottom: 20px; right: 20px; z-index: 350; background: var(--navy-dark); color: #fff; border: 1px solid var(--gold); padding: 12px 16px; border-radius: 10px; font-size: 13px; font-weight: 700; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4); }
-    .toast.show { display: block; }
+    a { color: inherit; text-decoration: none; }
     .hidden { display: none !important; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 18px; }
 
-    footer { background: var(--navy-dark); color: #cbd5e1; padding: 24px 20px; margin-top: 40px; border-top: 2px solid var(--gold); font-size: 12.5px; }
+    /* CRISP WHITE TOP HEADER (SASTATICKET.PK STYLE) */
+    .topbar { background: var(--white); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05); }
+    .topbar-inner { max-width: 1220px; margin: 0 auto; padding: 11px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .tb-left { display: flex; align-items: center; gap: 12px; }
+    .menu-btn { width: 36px; height: 36px; border: 1px solid var(--border); background: #fff; border-radius: 8px; font-size: 19px; cursor: pointer; color: var(--text); display: inline-flex; align-items: center; justify-content: center; }
+    .menu-btn:hover { background: var(--primary-soft); color: var(--primary); }
+    .flyvex-logo { display: inline-flex; align-items: center; gap: 7px; font-size: 24px; font-weight: 900; color: var(--primary); letter-spacing: -0.6px; cursor: pointer; }
+    .flyvex-logo span.plane-dot { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; background: var(--primary); color: #fff; font-size: 16px; }
+    .tb-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tb-link { border: none; background: transparent; color: #334155; font-size: 13px; font-weight: 700; padding: 7px 10px; border-radius: 7px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    .tb-link:hover { background: var(--primary-soft); color: var(--primary); }
+    .curr-toggle { border: 1px solid #cbd5e1; background: #f8fafc; color: var(--text); padding: 6px 10px; border-radius: 7px; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+    .btn-signin { background: var(--primary); color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .btn-signin:hover { background: var(--primary-dark); }
+
+    /* SLIDE-OUT MENU DRAWER */
+    .drawer-bg { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); z-index: 220; }
+    .drawer-bg.open { display: block; }
+    .drawer { width: 270px; max-width: 85vw; height: 100%; background: #fff; padding: 18px; display: flex; flex-direction: column; gap: 8px; box-shadow: 8px 0 30px rgba(0, 0, 0, 0.2); }
+    .drawer-item { text-align: left; border: none; background: transparent; padding: 10px 12px; border-radius: 8px; font-size: 14px; font-weight: 700; color: var(--text); cursor: pointer; }
+    .drawer-item:hover { background: var(--primary-soft); color: var(--primary); }
+
+    /* BRIGHT SASTATICKET-BLUE (#1976D2) HERO BANNER */
+    .hero { background: linear-gradient(180deg, #1976D2 0%, #1565C0 100%); color: #fff; padding: 28px 0 42px; }
+    .hero h1 { font-size: 30px; font-weight: 900; letter-spacing: -0.4px; margin-bottom: 16px; }
+    .service-tabs { display: inline-flex; gap: 6px; margin-bottom: 14px; background: rgba(255, 255, 255, 0.14); padding: 5px; border-radius: 11px; flex-wrap: wrap; }
+    .s-tab { border: none; background: transparent; color: #e3f2fd; padding: 9px 18px; border-radius: 8px; font-size: 13.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .s-tab.active { background: #fff; color: var(--primary); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); }
+
+    /* WHITE ROUNDED SEARCH CARD */
+    .search-card { background: #fff; color: var(--text); border-radius: 14px; padding: 18px 20px; box-shadow: 0 12px 32px rgba(13, 71, 161, 0.22); position: relative; }
+    .sc-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .radio-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .r-pill { border: 1px solid #cbd5e1; background: #fff; color: #334155; padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .r-pill.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .sc-dropdowns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; position: relative; }
+    .dd-btn { border: 1px solid #cbd5e1; background: #f8fafc; color: var(--text); padding: 7px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .pax-popover { display: none; position: absolute; right: 0; top: 42px; width: 250px; background: #fff; border: 1px solid #cbd5e1; border-radius: 11px; padding: 14px; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16); z-index: 60; }
+    .pax-popover.open { display: block; }
+    .pax-line { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 13px; font-weight: 700; }
+    .pax-line button { width: 26px; height: 26px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; font-weight: 900; cursor: pointer; }
+
+    .sc-inputs { display: grid; grid-template-columns: 1.45fr auto 1.45fr 1.25fr 1.25fr 1.15fr; gap: 10px; align-items: end; }
+    .fld { position: relative; }
+    .fld label { display: block; font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+    .fld input, .fld select { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 13.5px; font-weight: 700; color: var(--text); background: #fff; outline: none; }
+    .fld input:focus, .fld select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.14); }
+    .swap-btn { width: 38px; height: 42px; border-radius: 50%; border: 1px solid #cbd5e1; background: #f8fafc; color: var(--primary); font-size: 17px; font-weight: 900; cursor: pointer; }
+    .btn-search { background: var(--primary); color: #fff; border: none; padding: 12px 18px; border-radius: 9px; font-size: 14px; font-weight: 900; cursor: pointer; width: 100%; }
+    .btn-search:hover { background: var(--primary-dark); }
+
+    .sc-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 12px; font-size: 12.5px; color: #475569; font-weight: 600; }
+
+    /* INTERACTIVE DATE PICKER POPOVER WITH LOWEST FARE PREVIEW */
+    .cal-popover { display: none; position: absolute; left: 0; top: 68px; width: 330px; background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22); z-index: 80; }
+    .cal-popover.open { display: block; }
+    .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 800; color: var(--text); font-size: 13.5px; }
+    .cal-head button { border: 1px solid #cbd5e1; background: #f8fafc; width: 28px; height: 28px; border-radius: 7px; cursor: pointer; font-weight: 900; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+    .cal-dow { font-size: 10.5px; font-weight: 800; color: var(--muted); padding-bottom: 4px; }
+    .cal-day { border: 1px solid transparent; border-radius: 8px; padding: 5px 2px; cursor: pointer; font-size: 12px; font-weight: 700; background: #fff; }
+    .cal-day:hover:not(.disabled) { background: var(--primary-soft); border-color: var(--primary); }
+    .cal-day.selected { background: var(--primary); color: #fff; }
+    .cal-day.disabled { color: #cbd5e1; cursor: not-allowed; }
+    .cal-fare { display: block; font-size: 9px; font-weight: 800; color: var(--green); margin-top: 1px; }
+    .cal-day.selected .cal-fare { color: #e3f2fd; }
+
+    /* SUPPORT STRIP & HOME SECTIONS */
+    .support-strip { background: #fff; border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .support-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; color: #334155; }
+    .sec { padding: 26px 0; }
+    .sec-title { font-size: 20px; font-weight: 900; color: var(--text); margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+    /* PROMO BANNERS */
+    .promo-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .promo-banner { background: linear-gradient(135deg, #1976D2, #0d47a1); color: #fff; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; box-shadow: 0 6px 18px rgba(25, 118, 210, 0.18); }
+    .promo-banner:nth-child(2) { background: linear-gradient(135deg, #0f766e, #065f46); }
+    .promo-banner:nth-child(3) { background: linear-gradient(135deg, #1e293b, #0f172a); }
+    .p-chip { display: inline-block; background: rgba(255, 255, 255, 0.2); padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 800; width: fit-content; }
+    .coupon-pill { background: #fff; color: var(--primary); padding: 5px 10px; border-radius: 7px; font-size: 12px; font-weight: 900; width: fit-content; cursor: pointer; border: none; }
+
+    /* VERIFIED REVIEWS (4.44 ★) */
+    .reviews-grid { display: grid; grid-template-columns: 260px 1fr; gap: 16px; align-items: stretch; }
+    .rating-box { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    .rating-score { font-size: 38px; font-weight: 900; color: var(--primary); }
+    .stars { color: #f59e0b; font-size: 18px; letter-spacing: 2px; margin: 4px 0; }
+    .rev-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .rev-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 15px; font-size: 12.5px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+
+    /* 3 BLUE TRUST BADGES */
+    .trust-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .trust-card { background: var(--primary-soft); border: 1px solid #bfdbfe; border-radius: 12px; padding: 18px; display: flex; align-items: center; gap: 14px; }
+    .trust-ico { width: 46px; height: 46px; border-radius: 12px; background: var(--primary); color: #fff; font-size: 22px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    /* AIRLINE PARTNERS STRIP */
+    .airlines-strip { display: flex; flex-wrap: wrap; gap: 10px; }
+    .al-pill { background: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 10px 16px; font-size: 13px; font-weight: 800; color: #334155; }
+
+    /* FLIGHT RESULTS PAGE (SASTATICKET STYLE) */
+    .results-section { display: none; padding: 22px 0 38px; }
+    .results-section.show { display: block; }
+    .date-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+    .ds-cell { background: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 9px 6px; text-align: center; cursor: pointer; font-size: 12px; }
+    .ds-cell.active { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 800; }
+    .ds-cell strong { display: block; font-size: 12px; margin-top: 2px; }
+
+    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+    .f-pill { border: 1px solid #cbd5e1; background: #fff; color: #334155; padding: 8px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .f-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .more-filters-bar { display: none; background: #fff; border: 1px solid var(--border); border-radius: 11px; padding: 14px; margin-bottom: 14px; gap: 16px; flex-wrap: wrap; align-items: center; font-size: 12.5px; }
+    .more-filters-bar.open { display: flex; }
+
+    /* HORIZONTAL FLIGHT CARDS */
+    .f-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); }
+    .f-row { display: grid; grid-template-columns: 1.15fr 1.65fr 1fr; gap: 14px; align-items: center; }
+    .al-box { display: flex; align-items: center; gap: 10px; }
+    .al-logo { width: 40px; height: 40px; border-radius: 10px; background: var(--primary-soft); color: var(--primary); font-weight: 900; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
+    .f-mid { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: center; }
+    .f-line { flex: 1; border-top: 2px dashed #cbd5e1; margin: 4px 6px; }
+    .f-tags { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; align-items: center; }
+    .tag { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .t-blue { background: var(--primary-soft); color: var(--primary); }
+    .t-green { background: #dcfce7; color: #166534; }
+    .t-orange { background: #ffedd5; color: #9a3412; }
+
+    .btn-price { background: var(--primary); color: #fff; border: none; padding: 10px 16px; border-radius: 9px; font-size: 15px; font-weight: 900; cursor: pointer; min-width: 150px; }
+    .btn-price:hover { background: var(--primary-dark); }
+
+    .fams { display: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .fams.open { display: grid; }
+    .fam { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; font-size: 12px; }
+    .fam.pop { border-color: var(--primary); background: var(--primary-soft); }
+
+    /* GOOGLE SEO FOOTER DIRECTORY */
+    footer { background: #0f172a; color: #cbd5e1; padding: 34px 0 24px; margin-top: 30px; font-size: 12.5px; }
+    .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1.2fr 1fr; gap: 20px; padding-bottom: 22px; border-bottom: 1px solid rgba(148, 163, 184, 0.2); }
+    .footer-grid h4 { color: #fff; font-size: 13px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .footer-grid ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .footer-grid a:hover { color: #60a5fa; text-decoration: underline; }
+    .pay-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .pay-b { background: #1e293b; border: 1px solid rgba(148, 163, 184, 0.3); color: #fff; padding: 5px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 800; }
+
+    /* MODALS & TOAST */
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); z-index: 250; align-items: center; justify-content: center; padding: 16px; }
+    .modal-bg.open { display: flex; }
+    .modal { background: #fff; width: 100%; max-width: 520px; border-radius: 14px; padding: 20px; max-height: 92vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
+    .modal.wide { max-width: 700px; }
+    .m-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .m-head h3 { font-size: 17px; color: var(--text); font-weight: 900; }
+    .btn-x { width: 30px; height: 30px; border: none; background: #f1f5f9; border-radius: 8px; font-size: 18px; cursor: pointer; font-weight: 800; }
+    .hold-bar { background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; padding: 10px 12px; border-radius: 9px; font-size: 13px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .pay-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 10px 0; }
+    .pay-opt { border: 1px solid #cbd5e1; border-radius: 9px; padding: 10px; background: #f8fafc; font-size: 12px; cursor: pointer; }
+    .pay-opt.selected { border-color: var(--primary); background: var(--primary-soft); }
+
+    .toast { display: none; position: fixed; bottom: 20px; right: 20px; z-index: 400; background: #0f172a; color: #fff; padding: 12px 16px; border-radius: 10px; font-size: 13px; font-weight: 700; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35); }
+    .toast.show { display: block; }
 
     @media (max-width: 1020px) {
-      .search-grid, .results-grid, .promo-grid, .deals-grid, .fc-main, .families-wrap, .pay-cards { grid-template-columns: 1fr; }
+      .sc-inputs, .promo-row, .reviews-grid, .rev-cards, .trust-grid, .f-row, .fams, .footer-grid, .pay-opts { grid-template-columns: 1fr; }
       .date-strip { grid-template-columns: repeat(4, 1fr); }
-      .filter-card { position: static; }
     }
   </style>
 </head>
 <body>
 
-  <!-- TOP NAVBAR -->
-  <header class="navbar">
-    <div class="brand" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-      <img src="/logo.png" alt="AL-AMEER GLOBAL" onerror="this.style.display='none'" />
-      <div class="brand-txt">
-        <strong>AL-AMEER GLOBAL TOUR AND TRAVELS</strong>
-        <small>Hanif Park Chowk, Badami Bagh, Lahore &bull; Open 24/7</small>
+  <!-- SLIDE-OUT MENU -->
+  <div class="drawer-bg" id="drawerBg" onclick="if(event.target===this) toggleDrawer()">
+    <div class="drawer">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--border);">
+        <span class="flyvex-logo" style="font-size:20px;"><span class="plane-dot">&#9992;</span> Flyvex</span>
+        <button class="btn-x" onclick="toggleDrawer()">&times;</button>
       </div>
-    </div>
-
-    <nav class="nav-links">
-      <button class="nav-btn active" onclick="switchMainTab('flights')">&#9992; Flights</button>
-      <button class="nav-btn" onclick="switchMainTab('umrah')">&#128331; Umrah Packages</button>
-      <button class="nav-btn" onclick="switchMainTab('visas')">&#128706; Global Visas</button>
-      <button class="nav-btn" onclick="openMyBookings()">&#128193; My Bookings</button>
-    </nav>
-
-    <div class="nav-auth">
-      <button id="btnClientAuth" class="btn-client-auth" onclick="openClientModal()">Continue with Google / Client Login</button>
-      <button id="btnAgentAuth" class="btn-agent-auth" onclick="openAgentModal()">&#128274; Agent Portal Login</button>
-    </div>
-  </header>
-
-  <!-- CLOSED-LOOP SUB-AGENT ACTIVE BAR -->
-  <div class="agent-banner" id="agentBanner">
-    <div>
-      <strong id="agentBannerInfo">&#128274; Agent Mode Active</strong> &bull; Viewing B2B Agent Net Rates
-    </div>
-    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-      <div class="agent-calc">
-        <span>My Profit Markup (PKR):</span>
-        <input id="agentExtraProfit" type="number" min="0" step="500" value="2000" onchange="renderFlightResults()" />
+      <button class="drawer-item" onclick="toggleDrawer(); switchService('flights')">&#9992; Flights</button>
+      <button class="drawer-item" onclick="toggleDrawer(); switchService('umrah')">&#128331; Umrah Packages</button>
+      <button class="drawer-item" onclick="toggleDrawer(); switchService('visas')">&#128706; Global Visas</button>
+      <button class="drawer-item" onclick="toggleDrawer(); switchService('packages')">&#127796; Holiday Packages</button>
+      <button class="drawer-item" onclick="toggleDrawer(); openBookingsModal()">&#128269; Search Bookings</button>
+      <button class="drawer-item" onclick="toggleDrawer(); openWhatsAppSupport()">&#128172; 24/7 WhatsApp Support</button>
+      <div style="margin-top:auto; font-size:11.5px; color:var(--muted); padding-top:12px; border-top:1px solid var(--border);">
+        Powered by <b>AL-AMEER GLOBAL TOUR AND TRAVELS</b><br />Hanif Park Chowk, Badami Bagh, Lahore
       </div>
-      <button class="btn-client-auth" style="padding:6px 11px;" onclick="openMyBookings()">Agent Bookings</button>
-      <button class="btn-client-auth" style="padding:6px 11px; background:#fee2e2; color:#991b1b;" onclick="logoutAgent()">Sign Out Agent</button>
     </div>
   </div>
 
-  <!-- HERO SEARCH BAR -->
+  <!-- CRISP WHITE TOP HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="tb-left">
+        <button class="menu-btn" onclick="toggleDrawer()" aria-label="Menu">&#9776;</button>
+        <div class="flyvex-logo" onclick="window.location.href='/'">
+          <span class="plane-dot">&#9992;</span> Flyvex
+        </div>
+      </div>
+
+      <div class="tb-right">
+        <button class="tb-link" onclick="openBookingsModal()">&#128269; Search bookings</button>
+        <a class="tb-link" id="hdrCallLink" href="tel:+923001110101">&#128222; 24/7 Call</a>
+        <button class="tb-link" style="color:var(--green);" onclick="openWhatsAppSupport()">&#128172; 24/7 WhatsApp</button>
+        <button class="curr-toggle" id="currToggleBtn" onclick="toggleCurrency()">PKR &#9662;</button>
+        <button class="btn-signin" id="btnSignIn" onclick="openAuthModal()">Sign in</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BRIGHT SASTATICKET-BLUE (#1976D2) HERO BANNER -->
   <section class="hero">
     <div class="container">
-      <div class="hero-title">Book Lowest Flights, Umrah &amp; Global Visas in Seconds</div>
-      <div class="hero-sub">Compare Direct &amp; Connecting Airlines &bull; Instant 15-Min Seat Hold &bull; Pay via Faysal Bank, UBL, NayaPay &amp; JazzCash</div>
+      <h1>Travel bookings made easy</h1>
 
-      <div class="search-shell">
-        <div class="main-tabs">
-          <button class="m-tab active" id="mt-flights" onclick="switchMainTab('flights')">&#9992; Flights</button>
-          <button class="m-tab" id="mt-umrah" onclick="switchMainTab('umrah')">&#128331; Umrah Packages</button>
-          <button class="m-tab" id="mt-visas" onclick="switchMainTab('visas')">&#128706; Global Visas</button>
-        </div>
+      <div class="service-tabs">
+        <button class="s-tab active" id="st-flights" onclick="switchService('flights')">&#9992; Flights</button>
+        <button class="s-tab" id="st-umrah" onclick="switchService('umrah')">&#128331; Umrah</button>
+        <button class="s-tab" id="st-visas" onclick="switchService('visas')">&#128706; Visas</button>
+        <button class="s-tab" id="st-packages" onclick="switchService('packages')">&#127796; Packages</button>
+      </div>
 
-        <!-- TAB 1: FLIGHTS SEARCH -->
+      <!-- WHITE ROUNDED SEARCH CARD -->
+      <div class="search-card">
+        <!-- FLIGHTS PANE -->
         <div id="pane-flights">
-          <div class="trip-row">
-            <div class="trip-pills">
-              <button class="tp active" id="tp-one_way" onclick="setTripType('one_way')">One-Way</button>
-              <button class="tp" id="tp-round_trip" onclick="setTripType('round_trip')">Round-Trip</button>
-              <button class="tp" id="tp-multi_city" onclick="setTripType('multi_city')">Multi-City</button>
+          <div class="sc-top">
+            <div class="radio-pills">
+              <button class="r-pill active" id="rp-one_way" onclick="setTripType('one_way')">&#9679; One way</button>
+              <button class="r-pill" id="rp-round_trip" onclick="setTripType('round_trip')">&#9675; Return</button>
+              <button class="r-pill" id="rp-multi_city" onclick="setTripType('multi_city')">&#9675; Multi-city</button>
             </div>
-            <div style="font-size:12px; color:var(--green); font-weight:800;">&#10004; Best Price Guarantee &bull; 24/7 Lahore Support</div>
-          </div>
 
-          <div class="search-grid">
-            <div class="fld">
-              <label>From (Airport)</label>
-              <input id="fOrigin" list="airportsList" value="LHE" placeholder="e.g. LHE - Lahore" style="text-transform:uppercase;" />
-            </div>
-            <div style="text-align:center;">
-              <button type="button" class="btn-swap" onclick="swapAirports()" title="Swap">&#8646;</button>
-            </div>
-            <div class="fld">
-              <label>To (Airport)</label>
-              <input id="fDest" list="airportsList" value="JED" placeholder="e.g. JED - Jeddah" style="text-transform:uppercase;" />
-            </div>
-            <div class="fld">
-              <label>Departure Date</label>
-              <input id="fDepart" type="date" onchange="enforceDateGuard()" />
-            </div>
-            <div class="fld" id="returnDateWrap" style="opacity:0.45;">
-              <label>Return Date</label>
-              <input id="fReturn" type="date" disabled />
-            </div>
-            <div>
-              <button type="button" class="btn-search" onclick="searchFlights()">&#128269; Search Flights</button>
-            </div>
-          </div>
+            <div class="sc-dropdowns">
+              <button type="button" class="dd-btn" id="travellerBtn" onclick="togglePaxPopover()">&#128100; 1 Traveller &#9662;</button>
+              <div class="pax-popover" id="paxPopover">
+                <div class="pax-line"><span>Adults (12+)</span><div><button onclick="adjPax('a',-1)">-</button> <span id="pA" style="margin:0 8px;">1</span> <button onclick="adjPax('a',1)">+</button></div></div>
+                <div class="pax-line"><span>Children (2-11)</span><div><button onclick="adjPax('c',-1)">-</button> <span id="pC" style="margin:0 8px;">0</span> <button onclick="adjPax('c',1)">+</button></div></div>
+                <div class="pax-line" style="margin-bottom:12px;"><span>Infants (&lt;2)</span><div><button onclick="adjPax('i',-1)">-</button> <span id="pI" style="margin:0 8px;">0</span> <button onclick="adjPax('i',1)">+</button></div></div>
+                <button class="btn-search" style="padding:8px;" onclick="togglePaxPopover()">Done</button>
+              </div>
 
-          <div id="multiCityBox" class="hidden" style="margin-top:10px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px; padding:10px;">
-            <div style="font-size:12px; font-weight:800; color:var(--navy); margin-bottom:6px;">Additional Multi-City Leg</div>
-            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
-              <input id="mcFrom2" list="airportsList" placeholder="Leg 2 From (e.g. JED)" style="padding:8px; border:1px solid #cbd5e1; border-radius:7px;" />
-              <input id="mcTo2" list="airportsList" placeholder="Leg 2 To (e.g. DXB)" style="padding:8px; border:1px solid #cbd5e1; border-radius:7px;" />
-              <input id="mcDate2" type="date" style="padding:8px; border:1px solid #cbd5e1; border-radius:7px;" />
-            </div>
-          </div>
-
-          <div class="pax-bar">
-            <div class="pax-grp">
-              <div class="pax-ctrl">Adults <button onclick="adjPax('a',-1)">-</button> <span id="paxA">1</span> <button onclick="adjPax('a',1)">+</button></div>
-              <div class="pax-ctrl">Children <button onclick="adjPax('c',-1)">-</button> <span id="paxC">0</span> <button onclick="adjPax('c',1)">+</button></div>
-              <div class="pax-ctrl">Infants <button onclick="adjPax('i',-1)">-</button> <span id="paxI">0</span> <button onclick="adjPax('i',1)">+</button></div>
-            </div>
-            <div style="display:flex; align-items:center; gap:8px;">
-              <label style="font-size:11.5px; font-weight:800; color:var(--muted);">CABIN:</label>
-              <select id="fCabin" style="padding:6px 10px; border:1px solid #cbd5e1; border-radius:7px; font-weight:700;">
+              <select id="fCabin" class="dd-btn">
                 <option value="Economy">Economy</option>
                 <option value="Economy Plus">Economy Plus</option>
                 <option value="Business">Business</option>
@@ -269,228 +272,384 @@
               </select>
             </div>
           </div>
+
+          <div class="sc-inputs">
+            <div class="fld">
+              <label>From</label>
+              <input id="fOrigin" list="airportsList" value="LHE" placeholder="LHE - Lahore" style="text-transform:uppercase;" />
+            </div>
+            <div style="text-align:center;">
+              <button type="button" class="swap-btn" onclick="swapAirports()" title="Swap airports">&#8644;</button>
+            </div>
+            <div class="fld">
+              <label>To</label>
+              <input id="fDest" list="airportsList" value="JED" placeholder="JED - Jeddah" style="text-transform:uppercase;" />
+            </div>
+
+            <!-- Interactive Departure Date Picker with Lowest Fare Preview -->
+            <div class="fld">
+              <label>Departure</label>
+              <input id="fDepartDisplay" readonly style="cursor:pointer;" onclick="openCalPopover('depart')" />
+              <input id="fDepart" type="hidden" />
+              <div class="cal-popover" id="calPopover">
+                <div class="cal-head">
+                  <button type="button" onclick="shiftCalMonth(-1)">&lsaquo;</button>
+                  <span id="calMonthTitle">Month</span>
+                  <button type="button" onclick="shiftCalMonth(1)">&rsaquo;</button>
+                </div>
+                <div class="cal-grid" id="calGrid"></div>
+              </div>
+            </div>
+
+            <div class="fld" id="returnWrap" style="opacity:0.45;">
+              <label>Return</label>
+              <input id="fReturnDisplay" readonly style="cursor:pointer;" placeholder="Add return" onclick="if(TRIP_TYPE==='round_trip') openCalPopover('return')" />
+              <input id="fReturn" type="hidden" />
+            </div>
+
+            <div>
+              <button type="button" class="btn-search" onclick="searchFlights()">Search flights</button>
+            </div>
+          </div>
+
+          <div id="multiCityBox" class="hidden" style="margin-top:10px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px; padding:10px;">
+            <div style="font-size:12px; font-weight:800; color:var(--primary); margin-bottom:6px;">Leg 2 (Multi-city)</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+              <input id="mcFrom2" list="airportsList" placeholder="From (e.g. JED)" style="padding:8px; border:1px solid #cbd5e1; border-radius:7px;" />
+              <input id="mcTo2" list="airportsList" placeholder="To (e.g. DXB)" style="padding:8px; border:1px solid #cbd5e1; border-radius:7px;" />
+              <input id="mcDate2" type="date" style="padding:8px; border:1px solid #cbd5e1; border-radius:7px;" />
+            </div>
+          </div>
+
+          <div class="sc-bottom">
+            <label style="display:inline-flex; align-items:center; gap:7px; cursor:pointer;">
+              <input type="checkbox" id="directOnlyChk" /> Search direct flights only
+            </label>
+            <span style="color:var(--muted); font-size:12px;">Click Departure date to preview lowest available group fares</span>
+          </div>
         </div>
 
-        <!-- TAB 2: UMRAH PACKAGES -->
+        <!-- UMRAH PANE -->
         <div id="pane-umrah" class="hidden">
           <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px; align-items:end;">
-            <div class="fld"><label>Package Tier</label><select id="umTier"><option>14 Days Economy Umrah</option><option>14 Days 3-Star Walking Hotel</option><option>21 Days 4-Star Umrah</option><option>7 Days 5-Star Executive Umrah</option></select></div>
-            <div class="fld"><label>Travel Month / Date</label><input id="umDate" type="date" /></div>
-            <div class="fld"><label>Your Name</label><input id="umName" placeholder="Full Name" /></div>
-            <div class="fld"><label>WhatsApp / Mobile</label><input id="umPhone" placeholder="0300-1234567" /></div>
+            <div class="fld"><label>Umrah Package</label><select id="umPkg"><option>14 Days Economy Umrah</option><option>14 Days 3-Star Walking Hotel</option><option>21 Days 4-Star Makkah/Madinah</option><option>7 Days 5-Star Executive Umrah</option></select></div>
+            <div class="fld"><label>Travel Date</label><input id="umDate" type="date" /></div>
+            <div class="fld"><label>Full Name</label><input id="umName" placeholder="Your Name" /></div>
+            <div class="fld"><label>Mobile / WhatsApp</label><input id="umPhone" placeholder="0300-1234567" /></div>
           </div>
-          <button class="btn-search" style="margin-top:10px; max-width:280px;" onclick="submitInquiry('Umrah')">&#128331; Get Instant Umrah Quote</button>
+          <button class="btn-search" style="margin-top:12px; max-width:260px;" onclick="submitInquiry('Umrah')">Get Umrah Quote</button>
         </div>
 
-        <!-- TAB 3: GLOBAL VISAS -->
+        <!-- VISAS PANE -->
         <div id="pane-visas" class="hidden">
           <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px; align-items:end;">
-            <div class="fld"><label>Destination Country</label><select id="vsCountry"><option>Dubai / UAE (30 &amp; 60 Days)</option><option>Saudi Arabia Visit Visa</option><option>UK Standard Visit Visa</option><option>Schengen (Europe) Visa</option><option>Turkey / Azerbaijan eVisa</option><option>USA / Canada Tourist Visa</option></select></div>
+            <div class="fld"><label>Destination Country</label><select id="vsCountry"><option>Dubai / UAE Visit Visa (30/60 Days)</option><option>Saudi Arabia Visit / Umrah Visa</option><option>UK Standard Visit Visa</option><option>Schengen (Europe) Visa</option><option>Turkey / Azerbaijan eVisa</option><option>USA / Canada Tourist Visa</option></select></div>
             <div class="fld"><label>Planned Date</label><input id="vsDate" type="date" /></div>
-            <div class="fld"><label>Your Name</label><input id="vsName" placeholder="Full Name" /></div>
-            <div class="fld"><label>WhatsApp / Mobile</label><input id="vsPhone" placeholder="0300-1234567" /></div>
+            <div class="fld"><label>Full Name</label><input id="vsName" placeholder="Your Name" /></div>
+            <div class="fld"><label>Mobile / WhatsApp</label><input id="vsPhone" placeholder="0300-1234567" /></div>
           </div>
-          <button class="btn-search" style="margin-top:10px; max-width:280px;" onclick="submitInquiry('Global Visa')">&#128706; Request Visa Assistance</button>
+          <button class="btn-search" style="margin-top:12px; max-width:260px;" onclick="submitInquiry('Visa')">Request Visa Assistance</button>
+        </div>
+
+        <!-- PACKAGES PANE -->
+        <div id="pane-packages" class="hidden">
+          <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px; align-items:end;">
+            <div class="fld"><label>Holiday Package</label><select id="pkDest"><option>Dubai 5-Day Family Package</option><option>Baku (Azerbaijan) 5-Day Tour</option><option>Istanbul &amp; Cappadocia 7-Day Tour</option><option>Malaysia &amp; Thailand Honeymoon</option><option>Northern Pakistan Hunza/Skardu</option></select></div>
+            <div class="fld"><label>Travel Date</label><input id="pkDate" type="date" /></div>
+            <div class="fld"><label>Full Name</label><input id="pkName" placeholder="Your Name" /></div>
+            <div class="fld"><label>Mobile / WhatsApp</label><input id="pkPhone" placeholder="0300-1234567" /></div>
+          </div>
+          <button class="btn-search" style="margin-top:12px; max-width:260px;" onclick="submitInquiry('Holiday Package')">Get Package Quote</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PROMOTIONAL BANNERS & COUPON CODE BOX -->
-  <section class="section">
-    <div class="promo-grid">
-      <div class="promo-cards" id="promoCards"></div>
-      <div class="coupon-box">
+  <!-- 24/7 CUSTOMER SUPPORT STRIP -->
+  <div class="support-strip">
+    <div class="container support-inner">
+      <div><strong>&#127911; 24/7 Customer Support:</strong> Need help booking or modifying a ticket? Call <b id="supCallTxt">+92 300 1110101</b> or visit <b>Hanif Park Chowk, Badami Bagh, Lahore</b>.</div>
+      <button class="btn-signin" style="background:var(--green); padding:6px 14px;" onclick="openWhatsAppSupport()">&#128172; Chat on 24/7 WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- FLIGHT RESULTS PAGE (ZERO DUMMY TICKETS) -->
+  <section class="results-section" id="resultsSection">
+    <div class="container">
+      <!-- 7-Day Horizontal Date-Price Strip -->
+      <div class="date-strip" id="dateStrip"></div>
+
+      <!-- Sastaticket Filter Pills -->
+      <div class="filter-pills">
+        <button class="f-pill active" id="fp-suggested" onclick="setSortMode('suggested')">Suggested</button>
+        <button class="f-pill" id="fp-cheapest" onclick="setSortMode('cheapest')">Cheapest</button>
+        <button class="f-pill" id="fp-nonstop" onclick="toggleStopPill(0)">Nonstop</button>
+        <button class="f-pill" id="fp-1stop" onclick="toggleStopPill(1)">1 stop</button>
+        <button class="f-pill" id="fp-2stop" onclick="toggleStopPill(2)">2+ stops</button>
+        <select id="sortSelect" class="f-pill" onchange="setSortMode(this.value)">
+          <option value="suggested">Sort by: Suggested</option>
+          <option value="cheapest">Sort by: Lowest Price</option>
+          <option value="fastest">Sort by: Shortest Duration</option>
+        </select>
+        <button class="f-pill" onclick="document.getElementById('moreFiltersBar').classList.toggle('open')">&#9881; More filters</button>
+      </div>
+
+      <!-- Expandable More Filters Panel -->
+      <div class="more-filters-bar" id="moreFiltersBar">
+        <label style="display:inline-flex; align-items:center; gap:6px; font-weight:700; cursor:pointer;">
+          <input type="checkbox" id="fltRefundOnly" onchange="renderFlightCards()" /> Refundable Only
+        </label>
+        <div style="display:inline-flex; align-items:center; gap:8px;">
+          <b>Airline:</b>
+          <select id="fltAirline" style="padding:5px 9px; border:1px solid #cbd5e1; border-radius:7px;" onchange="renderFlightCards()">
+            <option value="ALL">All Airlines</option>
+          </select>
+        </div>
+        <div style="display:inline-flex; align-items:center; gap:8px;">
+          <b>Max Price:</b> <span id="fltMaxLbl" style="color:var(--primary); font-weight:800;">Any</span>
+          <input type="range" id="fltMaxRange" min="20000" max="500000" step="5000" value="500000" oninput="renderFlightCards()" />
+        </div>
+      </div>
+
+      <div id="resultsSummary" style="font-size:13px; color:var(--muted); font-weight:700; margin-bottom:12px;"></div>
+      <div id="flightCardsList"></div>
+    </div>
+  </section>
+
+  <!-- HOME SECTIONS -->
+  <main class="container">
+    <!-- PROMOTIONAL & ADVERTISEMENT BANNERS ROW -->
+    <section class="sec">
+      <div class="sec-title">
+        <span>&#127991; Exclusive Offers &amp; Promo Banners</span>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <input id="couponInput" placeholder="Enter Promo Code" style="padding:7px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:12.5px; font-weight:700; text-transform:uppercase; width:165px;" />
+          <button class="btn-signin" style="padding:7px 12px;" onclick="applyCoupon()">Apply</button>
+        </div>
+      </div>
+      <div id="couponNote" style="font-size:12px; color:var(--green); font-weight:800; margin-bottom:10px;"></div>
+      <div class="promo-row" id="promoRow"></div>
+    </section>
+
+    <!-- 3 BLUE TRUST BADGES -->
+    <section class="sec" style="padding-top:6px;">
+      <div class="trust-grid">
+        <div class="trust-card">
+          <div class="trust-ico">&#127911;</div>
+          <div><strong style="font-size:15px; color:var(--accent);">24/7 customer support</strong><div style="font-size:12.5px; color:#475569; margin-top:2px;">Instant assistance on Call &amp; WhatsApp from our Lahore desk</div></div>
+        </div>
+        <div class="trust-card">
+          <div class="trust-ico">&#9201;</div>
+          <div><strong style="font-size:15px; color:var(--accent);">Refunds within 48 hours</strong><div style="font-size:12.5px; color:#475569; margin-top:2px;">Fast, transparent cancellation &amp; airline refund processing</div></div>
+        </div>
+        <div class="trust-card">
+          <div class="trust-ico">&#128274;</div>
+          <div><strong style="font-size:15px; color:var(--accent);">Secure transaction guaranteed</strong><div style="font-size:12.5px; color:#475569; margin-top:2px;">Verified Faysal Bank, UBL, NayaPay &amp; JazzCash payments</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERIFIED CUSTOMER REVIEWS (4.44 ★) -->
+    <section class="sec">
+      <div class="sec-title"><span>&#11088; Verified Customer Reviews</span></div>
+      <div class="reviews-grid">
+        <div class="rating-box">
+          <div class="rating-score">4.44 <span style="color:#f59e0b;">&#9733;</span></div>
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+          <div style="font-size:12.5px; color:var(--muted); font-weight:700;">Based on 1,200+ verified Pakistani travelers</div>
+        </div>
+        <div class="rev-cards">
+          <div class="rev-card">
+            <div style="color:#f59e0b; font-size:13px;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>"Booked Lahore to Jeddah Umrah family tickets on Flyvex. Paid via Faysal Bank and got e-tickets on WhatsApp in 10 minutes!"</p>
+            <strong style="color:var(--primary);">— Muhammad Bilal, Lahore</strong>
+          </div>
+          <div class="rev-card">
+            <div style="color:#f59e0b; font-size:13px;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>"Lowest Dubai fare I found online, transparent baggage details, and super helpful 24/7 WhatsApp support."</p>
+            <strong style="color:var(--primary);">— Ayesha Siddiqui, Islamabad</strong>
+          </div>
+          <div class="rev-card">
+            <div style="color:#f59e0b; font-size:13px;">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+            <p>"Smooth refund within 48 hours when my Riyadh travel dates changed. Much easier than dealing with airline call centers."</p>
+            <strong style="color:var(--primary);">— Usman Tariq, Lahore</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED AIRLINE PARTNERS STRIP -->
+    <section class="sec">
+      <div class="sec-title"><span>&#9992; Featured Airline Partners</span></div>
+      <div class="airlines-strip">
+        <div class="al-pill">PIA</div>
+        <div class="al-pill">Airblue</div>
+        <div class="al-pill">SereneAir</div>
+        <div class="al-pill">FlyJinnah</div>
+        <div class="al-pill">Saudia</div>
+        <div class="al-pill">Emirates</div>
+        <div class="al-pill">Qatar Airways</div>
+        <div class="al-pill">Etihad Airways</div>
+        <div class="al-pill">Turkish Airlines</div>
+        <div class="al-pill">Flynas</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- GOOGLE SEO FOOTER DIRECTORY -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
         <div>
-          <strong style="font-size:14px; color:var(--navy);">&#127991; Have a Discount Coupon Code?</strong>
-          <p style="font-size:12px; color:var(--muted); margin-top:2px;">Apply promo code from our banners for instant checkout discount.</p>
+          <div class="flyvex-logo" style="color:#fff; margin-bottom:8px;"><span class="plane-dot">&#9992;</span> Flyvex</div>
+          <p style="line-height:1.55;">Powered by <b>AL-AMEER GLOBAL TOUR AND TRAVELS</b><br />Shop No 1, Hanif Park Chowk, Badami Bagh, Lahore, Pakistan.</p>
+          <div class="pay-badges">
+            <span class="pay-b">Faysal Bank</span>
+            <span class="pay-b">UBL</span>
+            <span class="pay-b">NayaPay</span>
+            <span class="pay-b">JazzCash</span>
+            <span class="pay-b">Visa</span>
+          </div>
         </div>
-        <div style="display:flex; gap:8px;">
-          <input id="couponInput" placeholder="e.g. ALAMEER1500" style="flex:1; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-weight:800; text-transform:uppercase;" />
-          <button class="btn-agent-auth" onclick="applyCoupon()">Apply</button>
+
+        <div>
+          <h4>Top Airlines</h4>
+          <ul>
+            <li><a href="/tickets/pia-flights" onclick="seoRoute(event,'LHE','JED')">PIA Flights</a></li>
+            <li><a href="/tickets/airblue-flights" onclick="seoRoute(event,'LHE','DXB')">Airblue Flights</a></li>
+            <li><a href="/tickets/saudia-flights" onclick="seoRoute(event,'LHE','JED')">Saudia Airlines</a></li>
+            <li><a href="/tickets/emirates-flights" onclick="seoRoute(event,'LHE','DXB')">Emirates Airlines</a></li>
+            <li><a href="/tickets/qatar-airways" onclick="seoRoute(event,'LHE','DOH')">Qatar Airways</a></li>
+            <li><a href="/tickets/etihad-airways" onclick="seoRoute(event,'LHE','AUH')">Etihad Airways</a></li>
+          </ul>
         </div>
-        <div id="couponStatus" style="font-size:12px; font-weight:700; color:var(--green);"></div>
+
+        <div>
+          <h4>Popular Flight Routes</h4>
+          <ul>
+            <li><a href="/tickets/lahore-to-jeddah" onclick="seoRoute(event,'LHE','JED')">Lahore to Jeddah Flights (LHE &rarr; JED)</a></li>
+            <li><a href="/tickets/lahore-to-dubai" onclick="seoRoute(event,'LHE','DXB')">Lahore to Dubai Flights (LHE &rarr; DXB)</a></li>
+            <li><a href="/tickets/lahore-to-riyadh" onclick="seoRoute(event,'LHE','RUH')">Lahore to Riyadh Flights (LHE &rarr; RUH)</a></li>
+            <li><a href="/tickets/lahore-to-abu-dhabi" onclick="seoRoute(event,'LHE','AUH')">Lahore to Abu Dhabi Flights (LHE &rarr; AUH)</a></li>
+            <li><a href="/tickets/islamabad-to-london" onclick="seoRoute(event,'ISB','LHR')">Islamabad to London Flights (ISB &rarr; LHR)</a></li>
+            <li><a href="/tickets/karachi-to-dubai" onclick="seoRoute(event,'KHI','DXB')">Karachi to Dubai Flights (KHI &rarr; DXB)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Customer Care</h4>
+          <ul>
+            <li><a href="#" onclick="event.preventDefault(); openBookingsModal()">Search Bookings</a></li>
+            <li><a href="#" onclick="event.preventDefault(); switchService('umrah')">Umrah Packages 2026</a></li>
+            <li><a href="#" onclick="event.preventDefault(); switchService('visas')">Global Visa Assistance</a></li>
+            <li><a href="#" onclick="event.preventDefault(); openWhatsAppSupport()">24/7 WhatsApp Desk</a></li>
+          </ul>
+        </div>
+      </div>
+      <div style="text-align:center; padding-top:16px; color:#94a3b8; font-size:12px;">
+        &copy; 2026 Flyvex — AL-AMEER GLOBAL TOUR AND TRAVELS, Lahore. All Rights Reserved.
       </div>
     </div>
+  </footer>
 
-    <!-- FEATURED LAHORE-TO-GULF CHEAP FARES -->
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="font-size:17px; color:var(--navy); font-weight:900;">&#128293; Featured Lahore to Gulf Cheap Fares</h2>
-      <span style="font-size:12px; color:var(--muted);">Click any card to view live flights &amp; fare families</span>
-    </div>
-    <div class="deals-grid" id="featuredDealsGrid"></div>
-  </section>
-
-  <!-- SASTATICKET / FAREMAKER FLIGHT RESULTS & SIDEBAR FILTERS -->
-  <section class="results-wrap" id="resultsWrap">
-    <!-- 7-Day Flexible Date Price Strip -->
-    <div class="date-strip" id="dateStrip"></div>
-
-    <!-- Top Quick-Sort Tabs -->
-    <div class="sort-tabs">
-      <div class="sort-tab active" id="st-cheapest" onclick="setSort('cheapest')"><small>CHEAPEST</small><strong id="stCheapestVal">PKR —</strong></div>
-      <div class="sort-tab" id="st-fastest" onclick="setSort('fastest')"><small>FASTEST</small><strong id="stFastestVal">—</strong></div>
-      <div class="sort-tab" id="st-best" onclick="setSort('best')"><small>BEST VALUE</small><strong id="stBestVal">Direct &amp; Lowest</strong></div>
-    </div>
-
-    <div class="results-grid">
-      <!-- Left Sidebar Filters -->
-      <aside class="filter-card">
-        <div class="flt-sec">
-          <h4>Stops</h4>
-          <label class="chk-row"><span><input type="checkbox" class="flt-stop" value="0" checked onchange="renderFlightResults()" /> Direct / Non-Stop</span></label>
-          <label class="chk-row"><span><input type="checkbox" class="flt-stop" value="1" checked onchange="renderFlightResults()" /> 1 Stop</span></label>
-          <label class="chk-row"><span><input type="checkbox" class="flt-stop" value="2" checked onchange="renderFlightResults()" /> 2+ Stops</span></label>
-        </div>
-
-        <div class="flt-sec">
-          <h4>Airlines</h4>
-          <div id="airlineFilters"></div>
-        </div>
-
-        <div class="flt-sec">
-          <h4>Departure Time</h4>
-          <label class="chk-row"><span><input type="checkbox" class="flt-time" value="morning" checked onchange="renderFlightResults()" /> Morning (05:00 - 12:00)</span></label>
-          <label class="chk-row"><span><input type="checkbox" class="flt-time" value="afternoon" checked onchange="renderFlightResults()" /> Afternoon (12:00 - 17:00)</span></label>
-          <label class="chk-row"><span><input type="checkbox" class="flt-time" value="evening" checked onchange="renderFlightResults()" /> Evening (17:00 - 21:00)</span></label>
-          <label class="chk-row"><span><input type="checkbox" class="flt-time" value="night" checked onchange="renderFlightResults()" /> Night (21:00 - 05:00)</span></label>
-        </div>
-
-        <div class="flt-sec">
-          <h4>Flexibility</h4>
-          <label class="chk-row"><span><input type="checkbox" id="fltRefundOnly" onchange="renderFlightResults()" /> Refundable Only</span></label>
-        </div>
-
-        <div class="flt-sec">
-          <h4>Max Price: <span id="maxPriceLabel" style="color:var(--blue);">PKR 300,000</span></h4>
-          <input type="range" id="fltMaxPrice" min="20000" max="400000" step="2000" value="400000" style="width:100%;" oninput="document.getElementById('maxPriceLabel').textContent='PKR '+Number(this.value).toLocaleString(); renderFlightResults();" />
-        </div>
-      </aside>
-
-      <!-- Flight Results List -->
-      <div>
-        <div id="resultsStatus" style="font-size:12.5px; color:var(--muted); margin-bottom:10px; font-weight:700;"></div>
-        <div id="flightCardsList"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- MODAL 1: B2C CLIENT AUTH (GOOGLE + EMAIL/MOBILE + OTP RESET) -->
-  <div class="modal-bg" id="clientModal">
+  <!-- MODAL 1: CLIENT AUTH (SIGN IN / SIGN UP / FORGOT PASSWORD OTP / GOOGLE) -->
+  <div class="modal-bg" id="authModal">
     <div class="modal">
-      <div class="modal-head">
-        <h3>&#128100; Client Account (B2C Self-Service)</h3>
-        <button class="btn-x" onclick="closeModal('clientModal')">&times;</button>
+      <div class="m-head">
+        <h3>&#128100; Sign in to Flyvex</h3>
+        <button class="btn-x" onclick="closeModal('authModal')">&times;</button>
       </div>
 
-      <div id="googleBtnWrap" style="margin-bottom:12px; text-align:center;">
+      <div style="margin-bottom:12px; text-align:center;">
         <div id="gSignInDiv" style="display:flex; justify-content:center;"></div>
-        <button id="gFallbackBtn" type="button" class="btn-client-auth" style="width:100%; border:1px solid #cbd5e1; padding:10px;" onclick="showToast('Set GOOGLE_CLIENT_ID in Render .env to activate 1-click Google OAuth.')">
+        <button id="gFallbackBtn" type="button" class="dd-btn" style="width:100%; padding:10px; font-size:13px;" onclick="showToast('Set GOOGLE_CLIENT_ID in Render .env to enable 1-click Google Sign-In.')">
           &#127760; Continue with Google
         </button>
       </div>
 
-      <div class="trip-pills" style="margin-bottom:12px;">
-        <button class="tp active" id="ca-login" onclick="switchClientAuthTab('login')">Sign In</button>
-        <button class="tp" id="ca-signup" onclick="switchClientAuthTab('signup')">Create Account</button>
-        <button class="tp" id="ca-forgot" onclick="switchClientAuthTab('forgot')">Forgot Password / OTP</button>
+      <div class="radio-pills" style="margin-bottom:12px;">
+        <button class="r-pill active" id="at-login" onclick="switchAuthTab('login')">Sign In</button>
+        <button class="r-pill" id="at-signup" onclick="switchAuthTab('signup')">Sign Up</button>
+        <button class="r-pill" id="at-forgot" onclick="switchAuthTab('forgot')">Forgot Password</button>
       </div>
 
-      <div id="caPane-login">
-        <div class="fld"><label>Email</label><input id="clLoginEmail" type="email" placeholder="you@example.com" /></div>
-        <div class="fld" style="margin-top:8px;"><label>Password</label><input id="clLoginPw" type="password" placeholder="Password" /></div>
-        <button class="btn-search" style="margin-top:12px;" onclick="doClientLogin()">Sign In</button>
+      <div id="ap-login">
+        <div class="fld"><label>Email</label><input id="lgEmail" type="email" placeholder="you@example.com" /></div>
+        <div class="fld" style="margin-top:9px;"><label>Password</label><input id="lgPw" type="password" placeholder="Enter password" /></div>
+        <button class="btn-search" style="margin-top:12px;" onclick="doLogin()">Sign In</button>
       </div>
 
-      <div id="caPane-signup" class="hidden">
-        <div class="fld"><label>Full Name</label><input id="clRegName" placeholder="Full Name" /></div>
-        <div class="fld" style="margin-top:8px;"><label>Email</label><input id="clRegEmail" type="email" placeholder="you@example.com" /></div>
-        <div class="fld" style="margin-top:8px;"><label>Mobile / WhatsApp</label><input id="clRegMobile" placeholder="0300-1234567" /></div>
-        <div class="fld" style="margin-top:8px;"><label>Password (min 6 chars)</label><input id="clRegPw" type="password" placeholder="Create password" /></div>
-        <button class="btn-search" style="margin-top:12px;" onclick="doClientSignup()">Create Free Account</button>
+      <div id="ap-signup" class="hidden">
+        <div class="fld"><label>Full Name</label><input id="rgName" placeholder="Full Name" /></div>
+        <div class="fld" style="margin-top:8px;"><label>Email</label><input id="rgEmail" type="email" placeholder="you@example.com" /></div>
+        <div class="fld" style="margin-top:8px;"><label>Mobile / WhatsApp</label><input id="rgMob" placeholder="0300-1234567" /></div>
+        <div class="fld" style="margin-top:8px;"><label>Password (min 6 chars)</label><input id="rgPw" type="password" placeholder="Create password" /></div>
+        <button class="btn-search" style="margin-top:12px;" onclick="doSignup()">Create Account</button>
       </div>
 
-      <div id="caPane-forgot" class="hidden">
-        <div class="fld"><label>Registered Email</label><input id="clFgEmail" type="email" placeholder="you@example.com" /></div>
-        <button class="btn-agent-auth" style="width:100%; margin-top:8px;" onclick="requestClientOtp()">Send 6-Digit Reset OTP</button>
-        <div id="clOtpHint" style="font-size:12px; color:var(--green); font-weight:700; margin:8px 0;"></div>
-        <div class="fld"><label>6-Digit OTP</label><input id="clFgOtp" placeholder="Enter 6-digit OTP" /></div>
-        <div class="fld" style="margin-top:8px;"><label>New Password</label><input id="clFgNewPw" type="password" placeholder="New password" /></div>
-        <button class="btn-search" style="margin-top:10px;" onclick="submitClientReset()">Reset Password</button>
+      <div id="ap-forgot" class="hidden">
+        <div class="fld"><label>Registered Email</label><input id="fgEmail" type="email" placeholder="you@example.com" /></div>
+        <button class="btn-signin" style="width:100%; margin-top:8px;" onclick="requestOtp()">Send 6-Digit Reset OTP</button>
+        <div id="fgOtpMsg" style="font-size:12px; color:var(--green); font-weight:800; margin:8px 0;"></div>
+        <div class="fld"><label>6-Digit OTP</label><input id="fgOtp" placeholder="Enter OTP" /></div>
+        <div class="fld" style="margin-top:8px;"><label>New Password</label><input id="fgNewPw" type="password" placeholder="New password" /></div>
+        <button class="btn-search" style="margin-top:10px;" onclick="submitReset()">Reset Password</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 2: CLOSED-LOOP SUB-AGENT LOGIN (OWNER-ISSUED ONLY) -->
-  <div class="modal-bg" id="agentModal">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>&#128274; Closed-Loop Sub-Agent Portal Login</h3>
-        <button class="btn-x" onclick="closeModal('agentModal')">&times;</button>
-      </div>
-      <p style="font-size:12.5px; color:var(--muted); margin-bottom:12px;">
-        Authorized AL-AMEER GLOBAL sub-agents only. Enter your Owner-issued <b>Agent ID</b> (e.g. <code>AAG-01</code>) and Password to access B2B Agent Net Rates &amp; Profit Calculator.
-      </p>
-      <div class="fld"><label>Owner-Issued Agent ID</label><input id="agLoginId" placeholder="e.g. AAG-01" style="text-transform:uppercase;" /></div>
-      <div class="fld" style="margin-top:8px;"><label>Agent Password</label><input id="agLoginPw" type="password" placeholder="Enter Agent Password" /></div>
-      <button class="btn-agent-auth" style="width:100%; margin-top:14px; padding:11px; font-size:14px;" onclick="doAgentLogin()">Sign In to B2B Agent Portal</button>
-    </div>
-  </div>
-
-  <!-- MODAL 3: CHECKOUT (15-MIN SEAT HOLD + FAYSAL/UBL/NAYAPAY/JAZZCASH + RECEIPT UPLOAD) -->
+  <!-- MODAL 2: B2C CHECKOUT (FAYSAL BANK / UBL / NAYAPAY / JAZZCASH + RECEIPT TID) -->
   <div class="modal-bg" id="checkoutModal">
     <div class="modal wide">
-      <div class="modal-head">
+      <div class="m-head">
         <h3>&#9992; Complete Your Booking</h3>
         <button class="btn-x" onclick="closeModal('checkoutModal')">&times;</button>
       </div>
 
-      <div class="hold-banner">
+      <div class="hold-bar">
         <span>&#9200; Seat Hold Protection Active — Fare Locked</span>
-        <span id="holdCountdown" style="font-family:Consolas,monospace; font-size:16px;">15:00</span>
+        <span id="holdTimer" style="font-family:Consolas,monospace; font-size:16px;">15:00</span>
       </div>
 
-      <div id="checkoutSummary" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px; margin-bottom:12px; font-size:13px;"></div>
+      <div id="ckSummary" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px; margin-bottom:12px; font-size:13px;"></div>
 
-      <h4 style="font-size:13px; color:var(--navy); margin-bottom:8px;">1. Passenger Details (As Per Passport)</h4>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
-        <div class="fld"><label>Full Name (As Per Passport)</label><input id="ckName" placeholder="e.g. MUHAMMAD BILAL" /></div>
-        <div class="fld"><label>Passport / CNIC Number</label><input id="ckPassport" placeholder="e.g. AB1234567" /></div>
+        <div class="fld"><label>Full Name (As Per Passport)</label><input id="ckName" placeholder="MUHAMMAD BILAL" /></div>
+        <div class="fld"><label>Passport / CNIC</label><input id="ckPassport" placeholder="AB1234567" /></div>
         <div class="fld"><label>Nationality</label><input id="ckNat" value="Pakistan" /></div>
-        <div class="fld"><label>Mobile / WhatsApp</label><input id="ckPhone" placeholder="e.g. 0300-1234567" /></div>
+        <div class="fld"><label>Mobile / WhatsApp</label><input id="ckPhone" placeholder="0300-1234567" /></div>
       </div>
 
-      <h4 style="font-size:13px; color:var(--navy); margin-bottom:6px;">2. Select Payment Method &amp; Transfer Details</h4>
-      <div class="pay-cards" id="checkoutPaymentCards"></div>
+      <h4 style="font-size:13px; margin-bottom:6px;">Select Payment Account &amp; Transfer Details</h4>
+      <div class="pay-opts" id="ckPayOpts"></div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px;">
-        <div class="fld"><label>Bank / Wallet Transaction ID (TID)</label><input id="ckTid" placeholder="Enter TID / Reference No" /></div>
-        <div class="fld"><label>Upload Payment Screenshot (Optional)</label><input id="ckReceipt" type="file" accept="image/*" style="padding:7px;" /></div>
+        <div class="fld"><label>Payment Transaction ID (TID)</label><input id="ckTid" placeholder="Enter TID / Reference No" /></div>
+        <div class="fld"><label>Upload Receipt Screenshot (Optional)</label><input id="ckReceipt" type="file" accept="image/*" style="padding:7px;" /></div>
       </div>
 
       <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
-        <button class="btn-search" style="flex:1;" onclick="submitBooking(false)">&#10004; Confirm &amp; Submit Booking</button>
-        <button class="btn-agent-auth" style="flex:1; background:#16a34a; color:#fff;" onclick="submitBooking(true)">&#128172; Instant WhatsApp Confirm</button>
+        <button class="btn-search" style="flex:1;" onclick="submitBooking(false)">&#10004; Confirm Booking</button>
+        <button class="btn-signin" style="flex:1; background:var(--green);" onclick="submitBooking(true)">&#128172; Instant WhatsApp Confirm</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 4: MY BOOKINGS HISTORY -->
+  <!-- MODAL 3: SEARCH BOOKINGS -->
   <div class="modal-bg" id="bookingsModal">
     <div class="modal wide">
-      <div class="modal-head">
-        <h3>&#128193; My Bookings History</h3>
+      <div class="m-head">
+        <h3>&#128269; Search My Bookings</h3>
         <button class="btn-x" onclick="closeModal('bookingsModal')">&times;</button>
       </div>
-      <div id="guestLookupBar" style="display:flex; gap:8px; margin-bottom:12px;">
-        <input id="lookupPhone" placeholder="Lookup booking by Mobile/WhatsApp number..." style="flex:1; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px;" />
-        <button class="btn-search" style="width:auto; padding:8px 14px;" onclick="loadMyBookings()">Search</button>
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <input id="bkQuery" placeholder="Enter Booking Ref (e.g. FVX-...) or Mobile/WhatsApp number" style="flex:1; padding:9px 11px; border:1px solid #cbd5e1; border-radius:8px;" />
+        <button class="btn-signin" onclick="loadMyBookings()">Search</button>
       </div>
-      <div id="myBookingsList"></div>
+      <div id="bkList"></div>
     </div>
   </div>
 
-  <!-- AIRPORTS AUTOCOMPLETE DATALIST -->
   <datalist id="airportsList">
     <option value="LHE">LHE - Lahore (Allama Iqbal Intl)</option>
     <option value="ISB">ISB - Islamabad Intl</option>
@@ -498,7 +657,7 @@
     <option value="PEW">PEW - Peshawar</option>
     <option value="MUX">MUX - Multan</option>
     <option value="SKT">SKT - Sialkot</option>
-    <option value="JED">JED - Jeddah (Umrah Gateway)</option>
+    <option value="JED">JED - Jeddah (Umrah)</option>
     <option value="MED">MED - Madinah</option>
     <option value="RUH">RUH - Riyadh</option>
     <option value="DMM">DMM - Dammam</option>
@@ -510,202 +669,240 @@
     <option value="LHR">LHR - London Heathrow</option>
     <option value="MAN">MAN - Manchester</option>
     <option value="IST">IST - Istanbul</option>
-    <option value="GYD">GYD - Baku (Azerbaijan)</option>
+    <option value="GYD">GYD - Baku</option>
     <option value="KUL">KUL - Kuala Lumpur</option>
-    <option value="YYZ">YYZ - Toronto</option>
   </datalist>
-
-  <footer>
-    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-      <div>
-        <strong style="color:var(--gold-bright);">AL-AMEER GLOBAL TOUR AND TRAVELS</strong><br />
-        Shop No 1, Hanif Park Chowk, Badami Bagh, Lahore, Pakistan &bull; Open 24/7
-      </div>
-      <div>Secure B2C &amp; Sub-Agent Ticketing &bull; Faysal Bank &bull; UBL &bull; NayaPay &bull; JazzCash</div>
-    </div>
-  </footer>
 
   <div class="toast" id="toast"></div>
 
   <script>
-    let PUBLIC_CONFIG = null;
+    let CONFIG = null;
+    let CURRENCY = "PKR";
+    let USD_RATE = 278.5;
     let TRIP_TYPE = "one_way";
     let PAX = { a: 1, c: 0, i: 0 };
     let ALL_FLIGHTS = [];
-    let CURRENT_SORT = "cheapest";
-    let APPLIED_COUPON = { code: "", discount: 0 };
-    let CLIENT_TOKEN = localStorage.getItem("aag_client_token") || "";
-    let CLIENT_USER = JSON.parse(localStorage.getItem("aag_client_user") || "null");
-    let AGENT_SESSION = localStorage.getItem("aag_agent_session") || "";
-    let AGENT_USER = JSON.parse(localStorage.getItem("aag_agent_user") || "null");
+    let SORT_MODE = "suggested";
+    let STOP_FILTER = null; // null = all, 0, 1, 2
+    let COUPON = { code: "", discount: 0 };
+    let CLIENT_TOKEN = localStorage.getItem("fvx_client_token") || "";
+    let CLIENT_USER = JSON.parse(localStorage.getItem("fvx_client_user") || "null");
     let SELECTED_BOOKING = null;
-    let SELECTED_PAY_METHOD = "Faysal Bank";
+    let SELECTED_PAY = "Faysal Bank";
     let HOLD_TIMER = null;
+    let CAL_TARGET = "depart";
+    let CAL_VIEW = new Date();
 
-    function showToast(msg) {
+    function showToast(m) {
       const t = document.getElementById("toast");
-      t.textContent = msg;
+      t.textContent = m;
       t.classList.add("show");
       clearTimeout(window._t);
       window._t = setTimeout(() => t.classList.remove("show"), 3500);
     }
 
-    function esc(s) {
-      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    }
-
+    function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function toggleDrawer() { document.getElementById("drawerBg").classList.toggle("open"); }
 
-    // ---------- DATE GUARD ----------
-    function initDates() {
-      const today = new Date();
-      const fmt = d => d.toISOString().split("T")[0];
-      const dep = new Date(today.getTime() + 7 * 86400000);
-      const ret = new Date(today.getTime() + 14 * 86400000);
-      const depEl = document.getElementById("fDepart");
-      const retEl = document.getElementById("fReturn");
-      depEl.min = fmt(today);
-      depEl.value = fmt(dep);
-      retEl.min = fmt(dep);
-      retEl.value = fmt(ret);
-      document.getElementById("umDate").min = fmt(today);
-      document.getElementById("vsDate").min = fmt(today);
-    }
-
-    function enforceDateGuard() {
-      const depEl = document.getElementById("fDepart");
-      const retEl = document.getElementById("fReturn");
-      retEl.min = depEl.value;
-      if (retEl.value && retEl.value < depEl.value) {
-        retEl.value = depEl.value;
+    function fmtPrice(pkr) {
+      const n = Number(pkr || 0);
+      if (CURRENCY === "USD") {
+        return "USD " + Math.max(1, Math.round(n / USD_RATE)).toLocaleString();
       }
+      return "PKR " + n.toLocaleString();
     }
 
-    function switchMainTab(tab) {
-      ["flights", "umrah", "visas"].forEach(k => {
-        document.getElementById("mt-" + k).classList.toggle("active", k === tab);
+    function toggleCurrency() {
+      CURRENCY = CURRENCY === "PKR" ? "USD" : "PKR";
+      document.getElementById("currToggleBtn").textContent = CURRENCY + " ▾";
+      if (ALL_FLIGHTS.length) renderFlightCards();
+      renderDateStrip();
+      showToast("Currency switched to " + CURRENCY);
+    }
+
+    function openWhatsAppSupport(customText) {
+      const wa = CONFIG?.agency?.whatsapp || "923001110101";
+      const txt = customText || "Assalam-o-Alaikum Flyvex! I need assistance with a flight/Umrah/visa booking.";
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(txt)}`, "_blank");
+    }
+
+    function switchService(tab) {
+      ["flights", "umrah", "visas", "packages"].forEach(k => {
+        document.getElementById("st-" + k).classList.toggle("active", k === tab);
         document.getElementById("pane-" + k).classList.toggle("hidden", k !== tab);
       });
     }
 
     function setTripType(tp) {
       TRIP_TYPE = tp;
-      ["one_way", "round_trip", "multi_city"].forEach(k => document.getElementById("tp-" + k).classList.toggle("active", k === tp));
-      const retEl = document.getElementById("fReturn");
-      const retWrap = document.getElementById("returnDateWrap");
-      retEl.disabled = tp !== "round_trip";
-      retWrap.style.opacity = tp === "round_trip" ? "1" : "0.45";
+      ["one_way", "round_trip", "multi_city"].forEach(k => {
+        const el = document.getElementById("rp-" + k);
+        el.classList.toggle("active", k === tp);
+        el.innerHTML = (k === tp ? "&#9679; " : "&#9675; ") + (k === "one_way" ? "One way" : k === "round_trip" ? "Return" : "Multi-city");
+      });
+      document.getElementById("returnWrap").style.opacity = tp === "round_trip" ? "1" : "0.45";
       document.getElementById("multiCityBox").classList.toggle("hidden", tp !== "multi_city");
     }
 
     function swapAirports() {
       const o = document.getElementById("fOrigin");
       const d = document.getElementById("fDest");
-      const tmp = o.value;
-      o.value = d.value;
-      d.value = tmp;
+      const tmp = o.value; o.value = d.value; d.value = tmp;
     }
 
+    function togglePaxPopover() { document.getElementById("paxPopover").classList.toggle("open"); }
     function adjPax(k, delta) {
       if (k === "a") PAX.a = Math.max(1, Math.min(9, PAX.a + delta));
       if (k === "c") PAX.c = Math.max(0, Math.min(6, PAX.c + delta));
       if (k === "i") PAX.i = Math.max(0, Math.min(PAX.a, PAX.i + delta));
-      document.getElementById("paxA").textContent = PAX.a;
-      document.getElementById("paxC").textContent = PAX.c;
-      document.getElementById("paxI").textContent = PAX.i;
+      document.getElementById("pA").textContent = PAX.a;
+      document.getElementById("pC").textContent = PAX.c;
+      document.getElementById("pI").textContent = PAX.i;
+      const tot = PAX.a + PAX.c + PAX.i;
+      document.getElementById("travellerBtn").innerHTML = `&#128100; ${tot} Traveller${tot > 1 ? "s" : ""} &#9662;`;
     }
 
-    // ---------- PUBLIC CONFIG (PROMOS, FEATURED DEALS, PAYMENT ACCOUNTS) ----------
-    async function loadPublicConfig() {
+    // ---------- INTERACTIVE DATE PICKER WITH LOWEST FARE PREVIEW ----------
+    function fmtHuman(iso) {
+      if (!iso) return "";
+      const d = new Date(iso + "T00:00:00");
+      return d.toLocaleDateString("en-US", { weekday: "short", day: "numeric", month: "short" });
+    }
+
+    function setDateValue(target, iso) {
+      if (target === "depart") {
+        document.getElementById("fDepart").value = iso;
+        document.getElementById("fDepartDisplay").value = fmtHuman(iso);
+        const curRet = document.getElementById("fReturn").value;
+        if (curRet && curRet < iso) setDateValue("return", iso);
+      } else {
+        document.getElementById("fReturn").value = iso;
+        document.getElementById("fReturnDisplay").value = fmtHuman(iso);
+      }
+    }
+
+    function openCalPopover(target) {
+      CAL_TARGET = target;
+      const curIso = document.getElementById(target === "depart" ? "fDepart" : "fReturn").value;
+      CAL_VIEW = curIso ? new Date(curIso + "T00:00:00") : new Date();
+      renderCalendar();
+      document.getElementById("calPopover").classList.add("open");
+    }
+
+    function shiftCalMonth(delta) {
+      CAL_VIEW = new Date(CAL_VIEW.getFullYear(), CAL_VIEW.getMonth() + delta, 1);
+      renderCalendar();
+    }
+
+    function getLowestDealForDate(iso) {
+      const orig = document.getElementById("fOrigin").value.trim().slice(0, 3).toUpperCase();
+      const dest = document.getElementById("fDest").value.trim().slice(0, 3).toUpperCase();
+      const deals = (CONFIG?.group_deals || []).filter(g => g.from_iata === orig && g.to_iata === dest && (!g.depart_date || g.depart_date === iso));
+      if (!deals.length) return null;
+      return Math.min(...deals.map(d => Number(d.price || 0)));
+    }
+
+    function renderCalendar() {
+      const yr = CAL_VIEW.getFullYear();
+      const mo = CAL_VIEW.getMonth();
+      document.getElementById("calMonthTitle").textContent = CAL_VIEW.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+      const firstDow = new Date(yr, mo, 1).getDay();
+      const daysInMonth = new Date(yr, mo + 1, 0).getDate();
+      const minIso = CAL_TARGET === "return" ? document.getElementById("fDepart").value : new Date().toISOString().split("T")[0];
+      const selIso = document.getElementById(CAL_TARGET === "depart" ? "fDepart" : "fReturn").value;
+
+      let html = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map(d => `<div class="cal-dow">${d}</div>`).join("");
+      for (let i = 0; i < firstDow; i++) html += `<div></div>`;
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${yr}-${String(mo + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const disabled = iso < minIso;
+        const selected = iso === selIso;
+        const dealPrice = disabled ? null : getLowestDealForDate(iso);
+        const fareLbl = dealPrice ? (CURRENCY === "USD" ? `$${Math.round(dealPrice / USD_RATE)}` : `${Math.round(dealPrice / 1000)}k`) : "";
+        html += `<button type="button" class="cal-day ${disabled ? "disabled" : ""} ${selected ? "selected" : ""}" ${disabled ? "disabled" : `onclick="pickCalDate('${iso}')"`}>${day}${fareLbl ? `<span class="cal-fare">${fareLbl}</span>` : ""}</button>`;
+      }
+      document.getElementById("calGrid").innerHTML = html;
+    }
+
+    function pickCalDate(iso) {
+      setDateValue(CAL_TARGET, iso);
+      document.getElementById("calPopover").classList.remove("open");
+    }
+
+    document.addEventListener("click", e => {
+      const cal = document.getElementById("calPopover");
+      if (cal && !cal.contains(e.target) && e.target.id !== "fDepartDisplay" && e.target.id !== "fReturnDisplay") {
+        cal.classList.remove("open");
+      }
+    });
+
+    // ---------- PUBLIC CONFIG & SEO ROUTES ----------
+    async function loadConfig() {
       const r = await fetch("/api/public/config");
-      PUBLIC_CONFIG = await r.json();
+      CONFIG = await r.json();
+      if (CONFIG.usd_rate) USD_RATE = Number(CONFIG.usd_rate);
+      if (CONFIG.agency?.call) {
+        document.getElementById("hdrCallLink").href = "tel:" + CONFIG.agency.call.replace(/\s+/g, "");
+        document.getElementById("supCallTxt").textContent = CONFIG.agency.call;
+      }
 
-      // Promo Banners
-      const pWrap = document.getElementById("promoCards");
-      pWrap.innerHTML = (PUBLIC_CONFIG.promo_banners || []).map(p => `
-        <div class="promo-card">
-          <span class="promo-badge">${esc(p.badge_text || "PROMO")}</span>
+      document.getElementById("promoRow").innerHTML = (CONFIG.promo_banners || []).map(p => `
+        <div class="promo-banner">
+          <span class="p-chip">${esc(p.badge_text || "OFFER")}</span>
           <div>
-            <strong style="font-size:15px;">${esc(p.title)}</strong>
-            <p style="font-size:12px; color:#cbd5e1; margin-top:4px;">${esc(p.subtitle)}</p>
+            <strong style="font-size:16px;">${esc(p.title)}</strong>
+            <p style="font-size:12.5px; opacity:0.9; margin-top:4px;">${esc(p.subtitle)}</p>
           </div>
-          ${p.coupon_code ? `<div style="font-size:12px;">Use Code: <strong style="color:var(--gold-bright); cursor:pointer;" onclick="document.getElementById('couponInput').value='${esc(p.coupon_code)}'; applyCoupon();">${esc(p.coupon_code)}</strong> (Tap to Apply)</div>` : ""}
+          ${p.coupon_code ? `<button class="coupon-pill" onclick="document.getElementById('couponInput').value='${esc(p.coupon_code)}'; applyCoupon();">Use Code: ${esc(p.coupon_code)}</button>` : ""}
         </div>
       `).join("");
 
-      // Featured Gulf Deals
-      const deals = PUBLIC_CONFIG.featured_deals || [];
-      document.getElementById("featuredDealsGrid").innerHTML = deals.map(d => `
-        <div class="deal-card" onclick="quickSearchDeal('${esc(d.origin)}','${esc(d.destination)}')">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <strong style="color:var(--navy); font-size:14px;">${esc(d.origin)} &rarr; ${esc(d.destination)}</strong>
-            <span class="pill p-blue">${esc(d.airline)}</span>
-          </div>
-          <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">Lahore to ${esc(d.city)} &bull; ${esc(d.duration)} &bull; ${esc(d.baggage)}</div>
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong style="color:var(--green); font-size:16px;">PKR ${Number(d.price).toLocaleString()}</strong>
-            <span style="font-size:11.5px; color:var(--blue); font-weight:800;">View Flights &rarr;</span>
-          </div>
-        </div>
-      `).join("");
-
-      // Google Sign-In button if configured
-      if (PUBLIC_CONFIG.google_client_id && window.google && window.google.accounts) {
+      if (CONFIG.google_client_id && window.google && window.google.accounts) {
         document.getElementById("gFallbackBtn").style.display = "none";
-        window.google.accounts.id.initialize({
-          client_id: PUBLIC_CONFIG.google_client_id,
-          callback: handleGoogleCredential,
-        });
+        window.google.accounts.id.initialize({ client_id: CONFIG.google_client_id, callback: handleGoogleCredential });
         window.google.accounts.id.renderButton(document.getElementById("gSignInDiv"), { theme: "outline", size: "large", width: 320 });
       }
     }
 
     function applyCoupon() {
       const code = document.getElementById("couponInput").value.trim().toUpperCase();
-      const found = (PUBLIC_CONFIG?.promo_banners || []).find(p => (p.coupon_code || "").toUpperCase() === code);
+      const found = (CONFIG?.promo_banners || []).find(p => (p.coupon_code || "").toUpperCase() === code);
       if (found) {
-        APPLIED_COUPON = { code: found.coupon_code, discount: Number(found.discount_pkr || 1000) };
-        document.getElementById("couponStatus").textContent = `Coupon ${found.coupon_code} applied! Instant PKR ${APPLIED_COUPON.discount.toLocaleString()} OFF at checkout.`;
-        showToast("Promo coupon applied!");
+        COUPON = { code: found.coupon_code, discount: Number(found.discount_pkr || 1000) };
+        document.getElementById("couponNote").textContent = `Coupon ${COUPON.code} applied — ${fmtPrice(COUPON.discount)} OFF at checkout!`;
+        showToast("Coupon applied!");
       } else {
-        APPLIED_COUPON = { code: "", discount: 0 };
-        document.getElementById("couponStatus").textContent = "Invalid coupon code. Tap a promo banner code to apply.";
+        COUPON = { code: "", discount: 0 };
+        document.getElementById("couponNote").textContent = "Invalid coupon code.";
       }
     }
 
-    function quickSearchDeal(orig, dest) {
+    function seoRoute(e, orig, dest) {
+      e.preventDefault();
       document.getElementById("fOrigin").value = orig;
       document.getElementById("fDest").value = dest;
-      switchMainTab("flights");
+      switchService("flights");
+      window.scrollTo({ top: 0, behavior: "smooth" });
       searchFlights();
     }
 
-    // ---------- FLIGHT SEARCH + 7-DAY DATE STRIP + FILTERS ----------
-    function renderDateStrip(baseDateStr, minPrice) {
-      const strip = document.getElementById("dateStrip");
-      const base = new Date(baseDateStr + "T00:00:00");
-      const todayStr = new Date().toISOString().split("T")[0];
+    // ---------- LIVE B2C FLIGHT SEARCH (ZERO DUMMY TICKETS) ----------
+    function renderDateStrip() {
+      const baseIso = document.getElementById("fDepart").value;
+      if (!baseIso) return;
+      const base = new Date(baseIso + "T00:00:00");
+      const todayIso = new Date().toISOString().split("T")[0];
       let html = "";
       for (let off = -3; off <= 3; off++) {
         const dt = new Date(base.getTime() + off * 86400000);
         const iso = dt.toISOString().split("T")[0];
-        const disabled = iso < todayStr;
+        const disabled = iso < todayIso;
         const lbl = dt.toLocaleDateString("en-US", { weekday: "short", day: "numeric", month: "short" });
-        const est = Math.max(25000, minPrice + Math.abs(off) * 1400);
-        html += `
-          <div class="date-pill ${off === 0 ? "active" : ""}" style="${disabled ? "opacity:0.4;pointer-events:none;" : ""}" onclick="pickStripDate('${iso}')">
-            <div>${lbl}</div>
-            <strong>PKR ${est.toLocaleString()}</strong>
-          </div>
-        `;
+        const dealP = getLowestDealForDate(iso);
+        html += `<div class="ds-cell ${off === 0 ? "active" : ""}" style="${disabled ? "opacity:0.4;pointer-events:none;" : ""}" onclick="setDateValue('depart','${iso}'); searchFlights();"><div>${lbl}</div><strong>${dealP ? fmtPrice(dealP) : "View"}</strong></div>`;
       }
-      strip.innerHTML = html;
-    }
-
-    function pickStripDate(iso) {
-      document.getElementById("fDepart").value = iso;
-      enforceDateGuard();
-      searchFlights();
+      document.getElementById("dateStrip").innerHTML = html;
     }
 
     async function searchFlights() {
@@ -714,213 +911,157 @@
       const departure_date = document.getElementById("fDepart").value;
       const return_date = TRIP_TYPE === "round_trip" ? document.getElementById("fReturn").value : "";
       const cabin = document.getElementById("fCabin").value;
+      const direct_only = document.getElementById("directOnlyChk").checked;
 
-      const hdrs = { "Content-Type": "application/json" };
-      if (AGENT_SESSION) hdrs["X-Agent-Session"] = AGENT_SESSION;
+      document.getElementById("resultsSection").classList.add("show");
+      renderDateStrip();
+      document.getElementById("flightCardsList").innerHTML = `<div class="f-card" style="text-align:center; padding:28px;">Searching live airlines for <b>${origin} &rarr; ${destination}</b>...</div>`;
 
-      document.getElementById("resultsWrap").classList.add("show");
-      document.getElementById("flightCardsList").innerHTML = `<div class="flight-card" style="text-align:center; padding:30px;">Searching best fares from ${origin} to ${destination}...</div>`;
-
-      const res = await fetch("/api/flights/search", {
+      const r = await fetch("/api/flights/search", {
         method: "POST",
-        headers: hdrs,
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           origin, destination, departure_date, return_date, cabin,
-          trip_type: TRIP_TYPE,
+          trip_type: TRIP_TYPE, direct_only,
           passengers: { adults: PAX.a, children: PAX.c, infants: PAX.i },
         }),
       });
-      const data = await res.json();
+      const data = await r.json();
       ALL_FLIGHTS = data.results || [];
-      document.getElementById("resultsStatus").textContent =
-        `${ALL_FLIGHTS.length} Flight(s) Found (${origin} → ${destination}) • Mode: ${data.pricing_mode} • ${data.message || ""}`;
+      document.getElementById("resultsSummary").textContent = data.message || `${ALL_FLIGHTS.length} live flight(s) found.`;
 
-      // Build Airline sidebar filters with starting price
-      const alMap = {};
-      ALL_FLIGHTS.forEach(f => {
-        if (!alMap[f.airline] || f.price < alMap[f.airline]) alMap[f.airline] = f.price;
-      });
-      document.getElementById("airlineFilters").innerHTML = Object.entries(alMap).map(([al, pr]) => `
-        <label class="chk-row">
-          <span><input type="checkbox" class="flt-airline" value="${esc(al)}" checked onchange="renderFlightResults()" /> ${esc(al)}</span>
-          <strong style="color:var(--muted); font-size:11.5px;">${Number(pr).toLocaleString()}</strong>
-        </label>
-      `).join("");
+      // Populate Airline filter dropdown
+      const alSel = document.getElementById("fltAirline");
+      const airlines = [...new Set(ALL_FLIGHTS.map(f => f.airline))];
+      alSel.innerHTML = `<option value="ALL">All Airlines</option>` + airlines.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
 
-      const minPrice = ALL_FLIGHTS.length ? Math.min(...ALL_FLIGHTS.map(f => f.price)) : 65000;
-      const maxPrice = ALL_FLIGHTS.length ? Math.max(...ALL_FLIGHTS.map(f => f.price)) + 20000 : 250000;
-      const slider = document.getElementById("fltMaxPrice");
-      slider.max = maxPrice;
-      slider.value = maxPrice;
-      document.getElementById("maxPriceLabel").textContent = "PKR " + maxPrice.toLocaleString();
-
-      renderDateStrip(departure_date, minPrice);
-      renderFlightResults();
-      document.getElementById("resultsWrap").scrollIntoView({ behavior: "smooth" });
+      renderFlightCards();
+      document.getElementById("resultsSection").scrollIntoView({ behavior: "smooth" });
     }
 
-    function setSort(s) {
-      CURRENT_SORT = s;
-      ["cheapest", "fastest", "best"].forEach(k => document.getElementById("st-" + k).classList.toggle("active", k === s));
-      renderFlightResults();
+    function setSortMode(mode) {
+      SORT_MODE = mode;
+      document.getElementById("fp-suggested").classList.toggle("active", mode === "suggested");
+      document.getElementById("fp-cheapest").classList.toggle("active", mode === "cheapest");
+      document.getElementById("sortSelect").value = mode;
+      renderFlightCards();
     }
 
-    function parseDurationMin(dur) {
-      const hm = String(dur || "").match(/(\d+)h(?:\s*(\d+)m)?/i);
-      if (!hm) return 360;
-      return Number(hm[1]) * 60 + Number(hm[2] || 0);
+    function toggleStopPill(stops) {
+      STOP_FILTER = STOP_FILTER === stops ? null : stops;
+      document.getElementById("fp-nonstop").classList.toggle("active", STOP_FILTER === 0);
+      document.getElementById("fp-1stop").classList.toggle("active", STOP_FILTER === 1);
+      document.getElementById("fp-2stop").classList.toggle("active", STOP_FILTER === 2);
+      renderFlightCards();
     }
 
-    function getTimeSlot(hhmm) {
-      const h = Number(String(hhmm || "12:00").split(":")[0] || 12);
-      if (h >= 5 && h < 12) return "morning";
-      if (h >= 12 && h < 17) return "afternoon";
-      if (h >= 17 && h < 21) return "evening";
-      return "night";
+    function parseDurMin(d) {
+      const m = String(d || "").match(/(\d+)h(?:\s*(\d+)m)?/i);
+      return m ? Number(m[1]) * 60 + Number(m[2] || 0) : 360;
     }
 
-    function renderFlightResults() {
-      const allowedStops = new Set(Array.from(document.querySelectorAll(".flt-stop:checked")).map(x => Number(x.value)));
-      const allowedAirlines = new Set(Array.from(document.querySelectorAll(".flt-airline:checked")).map(x => x.value));
-      const allowedTimes = new Set(Array.from(document.querySelectorAll(".flt-time:checked")).map(x => x.value));
+    function renderFlightCards() {
+      const wrap = document.getElementById("flightCardsList");
       const refOnly = document.getElementById("fltRefundOnly").checked;
-      const maxP = Number(document.getElementById("fltMaxPrice").value || 9999999);
-      const agentExtra = AGENT_SESSION ? Number(document.getElementById("agentExtraProfit").value || 0) : 0;
+      const al = document.getElementById("fltAirline").value;
+      const maxP = Number(document.getElementById("fltMaxRange").value || 9999999);
+      document.getElementById("fltMaxLbl").textContent = maxP >= 500000 ? "Any" : fmtPrice(maxP);
 
       let list = ALL_FLIGHTS.filter(f => {
-        const stBucket = f.stops >= 2 ? 2 : f.stops;
-        if (!allowedStops.has(stBucket)) return false;
-        if (allowedAirlines.size && !allowedAirlines.has(f.airline)) return false;
-        if (!allowedTimes.has(getTimeSlot(f.depart_time))) return false;
+        if (STOP_FILTER !== null) {
+          if (STOP_FILTER === 2 && f.stops < 2) return false;
+          if (STOP_FILTER < 2 && f.stops !== STOP_FILTER) return false;
+        }
         if (refOnly && !f.refundable) return false;
-        if (f.price > maxP) return false;
+        if (al !== "ALL" && f.airline !== al) return false;
+        if (Number(f.price || 0) > maxP) return false;
         return true;
       });
 
-      if (CURRENT_SORT === "cheapest") list.sort((a, b) => a.price - b.price);
-      else if (CURRENT_SORT === "fastest") list.sort((a, b) => parseDurationMin(a.duration) - parseDurationMin(b.duration));
-      else list.sort((a, b) => (a.stops * 15000 + a.price) - (b.stops * 15000 + b.price));
+      if (SORT_MODE === "cheapest") list.sort((a, b) => a.price - b.price);
+      else if (SORT_MODE === "fastest") list.sort((a, b) => parseDurMin(a.duration) - parseDurMin(b.duration));
+      else list.sort((a, b) => (a.stops * 12000 + a.price) - (b.stops * 12000 + b.price));
 
-      if (list.length) {
-        const cheapest = [...list].sort((a, b) => a.price - b.price)[0];
-        const fastest = [...list].sort((a, b) => parseDurationMin(a.duration) - parseDurationMin(b.duration))[0];
-        document.getElementById("stCheapestVal").textContent = "PKR " + cheapest.price.toLocaleString();
-        document.getElementById("stFastestVal").textContent = fastest.duration + " • PKR " + fastest.price.toLocaleString();
-        document.getElementById("stBestVal").textContent = "PKR " + list[0].price.toLocaleString();
-      }
-
-      const wrap = document.getElementById("flightCardsList");
       if (!list.length) {
-        wrap.innerHTML = `<div class="flight-card" style="text-align:center; padding:26px; color:var(--muted);">No flights match your selected filters. Try widening Stops or Max Price.</div>`;
+        const orig = document.getElementById("fOrigin").value.trim().toUpperCase();
+        const dest = document.getElementById("fDest").value.trim().toUpperCase();
+        const dt = document.getElementById("fDepart").value;
+        wrap.innerHTML = `
+          <div class="f-card" style="text-align:center; padding:32px;">
+            <div style="font-size:32px; margin-bottom:8px;">&#9992;</div>
+            <h3 style="color:var(--text); margin-bottom:6px;">No live flights available for ${esc(orig)} &rarr; ${esc(dest)} on ${esc(dt)}</h3>
+            <p style="color:var(--muted); font-size:13px; max-width:520px; margin:0 auto 14px;">
+              Flyvex displays 100% real-time fares only (zero dummy tickets). Try another date above or tap below for an instant confirmed fare from our 24/7 Lahore desk.
+            </p>
+            <button class="btn-signin" style="background:var(--green);" onclick="openWhatsAppSupport('Assalam-o-Alaikum Flyvex! Please share lowest live fare for ${esc(orig)} to ${esc(dest)} on ${esc(dt)} (${PAX.a} Adt).')">&#128172; Get Instant Live Fare on WhatsApp</button>
+          </div>
+        `;
         return;
       }
 
-      wrap.innerHTML = list.map((f, idx) => {
-        const custQuote = f.price + agentExtra;
-        const fams = f.fare_families || [];
-        return `
-          <div class="flight-card ${f.is_group_deal ? "group-deal" : ""}">
-            <div class="fc-main">
-              <div class="al-badge">
-                <div class="al-ico">${esc(f.airline_code || f.airline.slice(0, 2).toUpperCase())}</div>
-                <div>
-                  <strong style="font-size:14.5px; color:var(--navy);">${esc(f.airline)}</strong>
-                  <div style="font-size:11.5px; color:var(--muted);">${esc(f.flight_number)} &bull; ${esc(f.cabin)}</div>
-                  ${f.is_group_deal ? `<span class="pill p-gold" style="margin-top:3px;">&#11088; Special Group Deal</span>` : ""}
-                </div>
-              </div>
-
-              <div class="route-mid">
-                <div>
-                  <strong style="font-size:17px;">${esc(f.depart_time || "09:00")}</strong>
-                  <div style="font-size:12px; font-weight:800; color:var(--muted);">${esc(f.from_iata)}</div>
-                </div>
-                <div style="flex:1; padding:0 8px;">
-                  <div style="font-size:11.5px; font-weight:800; color:var(--navy);">${esc(f.duration || "Direct")}</div>
-                  <div class="route-line"></div>
-                  <div style="font-size:11px; color:${f.stops === 0 ? "var(--green)" : "var(--orange)"}; font-weight:800;">${esc(f.layover_details || (f.stops === 0 ? "Non-Stop" : f.stops + " Stop"))}</div>
-                </div>
-                <div>
-                  <strong style="font-size:17px;">${esc(f.arrive_time || "13:30")}</strong>
-                  <div style="font-size:12px; font-weight:800; color:var(--muted);">${esc(f.to_iata)}</div>
-                </div>
-              </div>
-
-              <div style="text-align:right;">
-                <div style="font-size:11px; color:var(--muted); font-weight:700;">${AGENT_SESSION ? "B2B Agent Net Rate" : "Starting Fare"}</div>
-                <div style="font-size:21px; font-weight:900; color:var(--navy);">PKR ${Number(f.price).toLocaleString()}</div>
-                ${AGENT_SESSION ? `<div style="font-size:11.5px; color:var(--green); font-weight:800;">Customer Quote: PKR ${custQuote.toLocaleString()}</div>` : ""}
-                <button class="btn-search" style="margin-top:7px; padding:8px 14px; font-size:12.5px;" onclick="toggleFamilies('fam-${idx}')">Select Fare Family &#9662;</button>
+      wrap.innerHTML = list.map((f, idx) => `
+        <div class="f-card">
+          <div class="f-row">
+            <div class="al-box">
+              <div class="al-logo">${esc(f.airline_code || f.airline.slice(0, 2).toUpperCase())}</div>
+              <div>
+                <strong style="font-size:15px;">${esc(f.airline)}</strong>
+                <div style="font-size:12px; color:var(--muted);">${esc(f.flight_number)} &bull; ${esc(f.cabin)}</div>
               </div>
             </div>
 
-            <div class="fc-tags">
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <span class="pill ${f.refundable ? "p-green" : "p-orange"}">${f.refundable ? "&#10004; Refundable" : "Non-Refundable"}</span>
-                <span class="pill p-blue">&#129523; ${esc(f.baggage)}</span>
-                <span class="pill p-gold">${esc(f.provider)}</span>
+            <div class="f-mid">
+              <div><strong style="font-size:18px;">${esc(f.depart_time || "—")}</strong><div style="font-size:12px; color:var(--muted); font-weight:800;">${esc(f.from_iata)}</div></div>
+              <div style="flex:1; padding:0 8px;">
+                <div style="font-size:11.5px; font-weight:800;">${esc(f.duration || "Direct")}</div>
+                <div class="f-line"></div>
+                <div style="font-size:11px; font-weight:800; color:${f.stops === 0 ? "var(--green)" : "var(--orange)"};">${esc(f.layover_details || (f.stops === 0 ? "Nonstop" : f.stops + " Stop"))}</div>
               </div>
-              ${AGENT_SESSION ? `<button class="btn-agent-auth" style="padding:5px 10px; font-size:11.5px;" onclick="copyAgentQuote(${idx})">&#128203; Copy Customer WhatsApp Quote</button>` : ""}
+              <div><strong style="font-size:18px;">${esc(f.arrive_time || "—")}</strong><div style="font-size:12px; color:var(--muted); font-weight:800;">${esc(f.to_iata)}</div></div>
             </div>
 
-            <!-- EXPANDABLE 3 FARE FAMILIES (LITE / VALUE / FLEX) -->
-            <div class="families-wrap" id="fam-${idx}">
-              ${fams.map((fm, fi) => `
-                <div class="fam-card ${fi === 1 ? "popular" : ""}">
-                  <div>
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                      <strong style="color:var(--navy); font-size:13.5px;">${esc(fm.label || fm.family)}</strong>
-                      <span class="pill ${fi === 1 ? "p-blue" : "p-gold"}">${esc(fm.badge || "")}</span>
-                    </div>
-                    <div style="font-size:18px; font-weight:900; color:var(--blue); margin-bottom:8px;">PKR ${Number(fm.price).toLocaleString()}</div>
-                    <ul>
-                      <li>&#129523; Baggage: <b>${esc(fm.baggage)}</b></li>
-                      <li>${fm.refundable ? "&#10004; Refundable" : "&#10006; Non-Refundable"}</li>
-                      <li>&#128260; ${esc(fm.change_fee)}</li>
-                      <li>&#128186; Seat: ${esc(fm.seat_selection)}</li>
-                    </ul>
-                  </div>
-                  <button class="btn-search" style="padding:8px; font-size:12.5px;" onclick="openCheckout('${esc(f.id)}', '${esc(fm.family)}', ${Number(fm.price)})">Select &amp; Book</button>
-                </div>
-              `).join("")}
+            <div style="text-align:right;">
+              <button class="btn-price" onclick="document.getElementById('fams-${idx}').classList.toggle('open')">${fmtPrice(f.price)} &#9662;</button>
+              <div style="font-size:11px; color:var(--muted); margin-top:4px;">Select Lite / Value / Flex</div>
             </div>
           </div>
-        `;
-      }).join("");
+
+          <div class="f-tags">
+            <span class="tag t-blue">&#129523; Bag: ${esc(f.baggage)}</span>
+            <span class="tag t-blue">&#127869; Meal Included</span>
+            <span class="tag ${f.refundable ? "t-green" : "t-orange"}">${f.refundable ? "&#10004; Refundable" : "Non-Refundable"}</span>
+            ${f.is_group_deal ? `<span class="tag t-green">&#11088; Special Group Fare</span>` : ""}
+          </div>
+
+          <div class="fams" id="fams-${idx}">
+            ${(f.fare_families || []).map((fm, fi) => `
+              <div class="fam ${fi === 1 ? "pop" : ""}">
+                <div>
+                  <strong style="color:var(--primary); font-size:14px;">${esc(fm.family)}</strong>
+                  <div style="font-size:18px; font-weight:900; margin:4px 0 8px;">${fmtPrice(fm.price)}</div>
+                  <div>&#129523; ${esc(fm.baggage)}</div>
+                  <div>${fm.refundable ? "&#10004; Refundable" : "&#10006; Non-Refundable"}</div>
+                  <div>&#128260; ${esc(fm.change_fee)}</div>
+                </div>
+                <button class="btn-search" style="padding:8px; font-size:12.5px;" onclick="openCheckout('${esc(f.id)}','${esc(fm.family)}',${Number(fm.price)})">Select &amp; Book</button>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
     }
 
-    function toggleFamilies(id) { document.getElementById(id).classList.toggle("open"); }
-
-    function copyAgentQuote(idx) {
-      const f = ALL_FLIGHTS[idx];
-      const extra = Number(document.getElementById("agentExtraProfit").value || 0);
-      const total = f.price + extra;
-      const txt =
-        `✈️ *Flight Quotation — ${f.from_iata} to ${f.to_iata}*\n` +
-        `Airline: ${f.airline} (${f.flight_number})\n` +
-        `Date: ${f.depart_date} | ${f.depart_time} → ${f.arrive_time} (${f.duration})\n` +
-        `Stops: ${f.layover_details}\n` +
-        `Baggage: ${f.baggage} | ${f.refundable ? "Refundable" : "Non-Refundable"}\n` +
-        `💰 *Total Fare:* PKR ${total.toLocaleString()}\n\n` +
-        `Reply with Passport Copy to confirm seat immediately!`;
-      navigator.clipboard.writeText(txt).then(() => showToast("Customer WhatsApp Quote copied!"));
-    }
-
-    // ---------- CHECKOUT + 15-MIN SEAT HOLD + PAYMENT ACCOUNTS ----------
-    function openCheckout(flightId, famName, famPrice) {
+    // ---------- CHECKOUT ----------
+    function openCheckout(flightId, famName, famPricePkr) {
       const f = ALL_FLIGHTS.find(x => x.id === flightId);
       if (!f) return;
-      const disc = APPLIED_COUPON.discount || 0;
-      const finalPrice = Math.max(0, famPrice - disc);
-      SELECTED_BOOKING = { flight: f, fare_family: famName, total_price_pkr: finalPrice };
+      const finalPkr = Math.max(0, famPricePkr - (COUPON.discount || 0));
+      SELECTED_BOOKING = { flight: f, fare_family: famName, total_price_pkr: finalPkr };
 
-      document.getElementById("checkoutSummary").innerHTML = `
+      document.getElementById("ckSummary").innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <div>
-            <strong>${esc(f.airline)} (${esc(f.flight_number)})</strong> &bull; ${esc(f.from_iata)} &rarr; ${esc(f.to_iata)} (${esc(f.depart_date)})<br />
-            <span style="color:var(--muted);">Fare Family: <b>${esc(famName)}</b> &bull; ${esc(f.baggage)} ${disc ? `&bull; Coupon ${esc(APPLIED_COUPON.code)} (-PKR ${disc.toLocaleString()})` : ""}</span>
-          </div>
-          <div style="font-size:20px; font-weight:900; color:var(--green);">PKR ${finalPrice.toLocaleString()}</div>
+          <div><strong>${esc(f.airline)} (${esc(f.flight_number)})</strong> &bull; ${esc(f.from_iata)} &rarr; ${esc(f.to_iata)} (${esc(f.depart_date)})<br /><span style="color:var(--muted);">Fare Family: <b>${esc(famName)}</b> &bull; ${esc(f.baggage)}</span></div>
+          <div style="font-size:20px; font-weight:900; color:var(--primary);">${fmtPrice(finalPkr)}</div>
         </div>
       `;
 
@@ -929,305 +1070,178 @@
         document.getElementById("ckPhone").value = CLIENT_USER.mobile || "";
       }
 
-      const accounts = [...(PUBLIC_CONFIG?.payment_accounts || []), {
+      const accs = [...(CONFIG?.payment_accounts || []), {
         provider: "Cash at Lahore Office",
         account_title: "AL-AMEER GLOBAL TOUR AND TRAVELS",
         account_number: "Shop No 1, Hanif Park Chowk, Badami Bagh, Lahore",
-        iban_or_branch: "Pay Cash & Collect Printed Ticket",
+        iban_or_branch: "Pay Cash & Collect Ticket",
       }];
-      SELECTED_PAY_METHOD = accounts[0]?.provider || "Faysal Bank";
-      document.getElementById("checkoutPaymentCards").innerHTML = accounts.map((a, i) => `
-        <div class="pay-opt ${i === 0 ? "selected" : ""}" id="payOpt-${i}" onclick="selectPayMethod(${i}, '${esc(a.provider)}')">
+      SELECTED_PAY = accs[0]?.provider || "Faysal Bank";
+      document.getElementById("ckPayOpts").innerHTML = accs.map((a, i) => `
+        <div class="pay-opt ${i === 0 ? "selected" : ""}" onclick="selectPay(${i}, '${esc(a.provider)}')">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong style="color:var(--navy);">${esc(a.provider)}</strong>
-            <button type="button" style="border:none; background:#e2e8f0; padding:2px 7px; border-radius:5px; font-size:10.5px; font-weight:800; cursor:pointer;" onclick="event.stopPropagation(); navigator.clipboard.writeText('${esc(a.account_number)}'); showToast('${esc(a.provider)} account copied!');">Copy</button>
+            <strong>${esc(a.provider)}</strong>
+            <button type="button" style="border:none; background:#e2e8f0; padding:2px 7px; border-radius:5px; font-size:10.5px; font-weight:800; cursor:pointer;" onclick="event.stopPropagation(); navigator.clipboard.writeText('${esc(a.account_number)}'); showToast('${esc(a.provider)} copied!');">Copy</button>
           </div>
-          <div style="font-size:11px; color:var(--muted); margin-top:3px;">${esc(a.account_title)}</div>
-          <div style="font-family:Consolas,monospace; font-weight:800; color:var(--blue); margin-top:2px;">${esc(a.account_number || "Contact Desk")}</div>
-          ${a.iban_or_branch ? `<div style="font-size:10.5px; color:var(--muted);">${esc(a.iban_or_branch)}</div>` : ""}
+          <div style="font-size:11px; color:var(--muted); margin-top:2px;">${esc(a.account_title)}</div>
+          <div style="font-family:Consolas,monospace; font-weight:800; color:var(--primary); margin-top:2px;">${esc(a.account_number)}</div>
         </div>
       `).join("");
 
-      // Start 15-Minute Seat Hold Countdown
       clearInterval(HOLD_TIMER);
       let secs = 15 * 60;
       const tick = () => {
-        const m = String(Math.floor(secs / 60)).padStart(2, "0");
-        const s = String(secs % 60).padStart(2, "0");
-        document.getElementById("holdCountdown").textContent = `${m}:${s}`;
+        document.getElementById("holdTimer").textContent = `${String(Math.floor(secs / 60)).padStart(2, "0")}:${String(secs % 60).padStart(2, "0")}`;
         if (secs > 0) secs--;
       };
       tick();
       HOLD_TIMER = setInterval(tick, 1000);
-
       document.getElementById("checkoutModal").classList.add("open");
     }
 
-    function selectPayMethod(idx, name) {
-      SELECTED_PAY_METHOD = name;
-      document.querySelectorAll(".pay-opt").forEach((el, i) => el.classList.toggle("selected", i === idx));
+    function selectPay(i, name) {
+      SELECTED_PAY = name;
+      document.querySelectorAll(".pay-opt").forEach((el, idx) => el.classList.toggle("selected", idx === i));
     }
 
-    function fileToBase64(file) {
-      return new Promise(resolve => {
-        if (!file) return resolve("");
-        const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result || ""));
-        reader.onerror = () => resolve("");
-        reader.readAsDataURL(file);
+    function fileToB64(file) {
+      return new Promise(res => {
+        if (!file) return res("");
+        const rd = new FileReader();
+        rd.onload = () => res(String(rd.result || ""));
+        rd.onerror = () => res("");
+        rd.readAsDataURL(file);
       });
     }
 
-    async function submitBooking(openWhatsApp) {
+    async function submitBooking(openWa) {
       if (!SELECTED_BOOKING) return;
       const name = document.getElementById("ckName").value.trim();
+      const phone = document.getElementById("ckPhone").value.trim();
       const passport = document.getElementById("ckPassport").value.trim();
       const nat = document.getElementById("ckNat").value.trim();
-      const phone = document.getElementById("ckPhone").value.trim();
       const tid = document.getElementById("ckTid").value.trim();
-      if (!name || !phone) return showToast("Enter Full Name and Mobile/WhatsApp number");
+      if (!name || !phone) return showToast("Enter Passenger Name and Mobile/WhatsApp");
 
-      const fileEl = document.getElementById("ckReceipt");
-      const receiptB64 = await fileToBase64(fileEl.files && fileEl.files[0]);
-
+      const recB64 = await fileToB64(document.getElementById("ckReceipt").files?.[0]);
       const f = SELECTED_BOOKING.flight;
       const hdrs = { "Content-Type": "application/json" };
       if (CLIENT_TOKEN) hdrs["Authorization"] = "Bearer " + CLIENT_TOKEN;
-      if (AGENT_SESSION) hdrs["X-Agent-Session"] = AGENT_SESSION;
 
       const r = await fetch("/api/bookings", {
         method: "POST",
         headers: hdrs,
         body: JSON.stringify({
-          flight_id: f.id,
-          provider: f.provider,
-          airline: f.airline,
-          flight_number: f.flight_number,
-          route: `${f.from_iata}-${f.to_iata}`,
-          travel_date: f.depart_date,
-          fare_family: SELECTED_BOOKING.fare_family,
-          contact_name: name,
-          contact_phone: phone,
-          contact_email: CLIENT_USER?.email || "",
-          total_price_pkr: SELECTED_BOOKING.total_price_pkr,
-          payment_method: SELECTED_PAY_METHOD,
-          payment_tid: tid,
-          payment_screenshot_b64: receiptB64,
+          flight_id: f.id, provider: f.provider, airline: f.airline, flight_number: f.flight_number,
+          route: `${f.from_iata}-${f.to_iata}`, travel_date: f.depart_date,
+          fare_family: SELECTED_BOOKING.fare_family, contact_name: name, contact_phone: phone,
+          contact_email: CLIENT_USER?.email || "", total_price_pkr: SELECTED_BOOKING.total_price_pkr,
+          payment_method: SELECTED_PAY, payment_tid: tid, payment_screenshot_b64: recB64,
           passengers: [{ full_name: name, passport_cnic: passport, nationality: nat }],
         }),
       });
-      const data = await r.json();
-      if (!r.ok) return showToast(data.detail || "Booking failed");
+      const d = await r.json();
+      if (!r.ok) return showToast(d.detail || "Booking failed");
 
       closeModal("checkoutModal");
       clearInterval(HOLD_TIMER);
-      showToast(`Booking ${data.booking_ref} confirmed! Status: ${data.status}`);
-
-      if (openWhatsApp) {
-        const waNum = PUBLIC_CONFIG?.agency?.whatsapp || "923001110101";
-        const msg = `Assalam-o-Alaikum AL-AMEER GLOBAL! Booking Ref: ${data.booking_ref} | ${f.airline} ${f.from_iata}-${f.to_iata} (${f.depart_date}) | Pax: ${name} | Payment: ${SELECTED_PAY_METHOD} TID: ${tid || "Pending"} | Total: PKR ${SELECTED_BOOKING.total_price_pkr.toLocaleString()}`;
-        window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, "_blank");
+      showToast(`Booking ${d.booking_ref} received! Status: ${d.status}`);
+      if (openWa) {
+        openWhatsAppSupport(`Assalam-o-Alaikum Flyvex! Ref: ${d.booking_ref} | ${f.airline} ${f.from_iata}-${f.to_iata} (${f.depart_date}) | Pax: ${name} | Payment: ${SELECTED_PAY} TID: ${tid || "Pending"} | Total: PKR ${SELECTED_BOOKING.total_price_pkr.toLocaleString()}`);
       }
     }
 
     // ---------- CLIENT AUTH ----------
-    function openClientModal() {
+    function openAuthModal() {
       if (CLIENT_USER) {
         if (confirm(`Signed in as ${CLIENT_USER.full_name} (${CLIENT_USER.email}). Sign out?`)) {
-          CLIENT_TOKEN = "";
-          CLIENT_USER = null;
-          localStorage.removeItem("aag_client_token");
-          localStorage.removeItem("aag_client_user");
-          syncAuthUi();
+          CLIENT_TOKEN = ""; CLIENT_USER = null;
+          localStorage.removeItem("fvx_client_token"); localStorage.removeItem("fvx_client_user");
+          syncUserUi();
           showToast("Signed out.");
         }
         return;
       }
-      document.getElementById("clientModal").classList.add("open");
+      document.getElementById("authModal").classList.add("open");
     }
 
-    function switchClientAuthTab(tab) {
+    function switchAuthTab(t) {
       ["login", "signup", "forgot"].forEach(k => {
-        document.getElementById("ca-" + k).classList.toggle("active", k === tab);
-        document.getElementById("caPane-" + k).classList.toggle("hidden", k !== tab);
+        document.getElementById("at-" + k).classList.toggle("active", k === t);
+        document.getElementById("ap-" + k).classList.toggle("hidden", k !== t);
       });
+    }
+
+    function syncUserUi() {
+      document.getElementById("btnSignIn").textContent = CLIENT_USER ? `👤 ${CLIENT_USER.full_name}` : "Sign in";
     }
 
     async function handleGoogleCredential(resp) {
-      const r = await fetch("/api/client/google", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ credential: resp.credential }),
-      });
+      const r = await fetch("/api/client/google", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ credential: resp.credential }) });
       const d = await r.json();
-      if (!r.ok) return showToast(d.detail || "Google login failed");
-      CLIENT_TOKEN = d.token;
-      CLIENT_USER = d.client;
-      localStorage.setItem("aag_client_token", CLIENT_TOKEN);
-      localStorage.setItem("aag_client_user", JSON.stringify(CLIENT_USER));
-      closeModal("clientModal");
-      syncAuthUi();
-      showToast("Welcome, " + CLIENT_USER.full_name + "!");
+      if (!r.ok) return showToast(d.detail || "Google Sign-In failed");
+      CLIENT_TOKEN = d.token; CLIENT_USER = d.client;
+      localStorage.setItem("fvx_client_token", CLIENT_TOKEN); localStorage.setItem("fvx_client_user", JSON.stringify(CLIENT_USER));
+      closeModal("authModal"); syncUserUi(); showToast("Welcome, " + CLIENT_USER.full_name);
     }
 
-    async function doClientLogin() {
-      const r = await fetch("/api/client/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: document.getElementById("clLoginEmail").value, password: document.getElementById("clLoginPw").value }),
-      });
+    async function doLogin() {
+      const r = await fetch("/api/client/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: document.getElementById("lgEmail").value, password: document.getElementById("lgPw").value }) });
       const d = await r.json();
       if (!r.ok) return showToast(d.detail || "Login failed");
-      CLIENT_TOKEN = d.token;
-      CLIENT_USER = d.client;
-      localStorage.setItem("aag_client_token", CLIENT_TOKEN);
-      localStorage.setItem("aag_client_user", JSON.stringify(CLIENT_USER));
-      closeModal("clientModal");
-      syncAuthUi();
-      showToast("Welcome back, " + CLIENT_USER.full_name + "!");
+      CLIENT_TOKEN = d.token; CLIENT_USER = d.client;
+      localStorage.setItem("fvx_client_token", CLIENT_TOKEN); localStorage.setItem("fvx_client_user", JSON.stringify(CLIENT_USER));
+      closeModal("authModal"); syncUserUi(); showToast("Welcome back, " + CLIENT_USER.full_name);
     }
 
-    async function doClientSignup() {
+    async function doSignup() {
       const r = await fetch("/api/client/signup", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          full_name: document.getElementById("clRegName").value,
-          email: document.getElementById("clRegEmail").value,
-          mobile: document.getElementById("clRegMobile").value,
-          password: document.getElementById("clRegPw").value,
-        }),
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ full_name: document.getElementById("rgName").value, email: document.getElementById("rgEmail").value, mobile: document.getElementById("rgMob").value, password: document.getElementById("rgPw").value }),
       });
       const d = await r.json();
-      if (!r.ok) return showToast(d.detail || "Signup failed");
-      CLIENT_TOKEN = d.token;
-      CLIENT_USER = d.client;
-      localStorage.setItem("aag_client_token", CLIENT_TOKEN);
-      localStorage.setItem("aag_client_user", JSON.stringify(CLIENT_USER));
-      closeModal("clientModal");
-      syncAuthUi();
-      showToast("Account created! Welcome, " + CLIENT_USER.full_name);
+      if (!r.ok) return showToast(d.detail || "Sign up failed");
+      CLIENT_TOKEN = d.token; CLIENT_USER = d.client;
+      localStorage.setItem("fvx_client_token", CLIENT_TOKEN); localStorage.setItem("fvx_client_user", JSON.stringify(CLIENT_USER));
+      closeModal("authModal"); syncUserUi(); showToast("Account created!");
     }
 
-    async function requestClientOtp() {
-      const r = await fetch("/api/client/forgot-password", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: document.getElementById("clFgEmail").value }),
-      });
+    async function requestOtp() {
+      const r = await fetch("/api/client/forgot-password", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: document.getElementById("fgEmail").value }) });
       const d = await r.json();
       if (!r.ok) return showToast(d.detail || "Error");
-      document.getElementById("clOtpHint").textContent = `${d.message} [OTP: ${d.demo_otp_preview}]`;
+      document.getElementById("fgOtpMsg").textContent = `${d.message} [OTP: ${d.otp_preview}]`;
     }
 
-    async function submitClientReset() {
-      const r = await fetch("/api/client/reset-password", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: document.getElementById("clFgEmail").value,
-          otp: document.getElementById("clFgOtp").value,
-          new_password: document.getElementById("clFgNewPw").value,
-        }),
-      });
+    async function submitReset() {
+      const r = await fetch("/api/client/reset-password", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: document.getElementById("fgEmail").value, otp: document.getElementById("fgOtp").value, new_password: document.getElementById("fgNewPw").value }) });
       const d = await r.json();
       if (!r.ok) return showToast(d.detail || "Reset failed");
-      showToast(d.message);
-      switchClientAuthTab("login");
+      showToast(d.message); switchAuthTab("login");
     }
 
-    // ---------- CLOSED-LOOP AGENT AUTH ----------
-    function openAgentModal() {
-      if (AGENT_USER) return showToast(`Logged in as Agent ${AGENT_USER.agent_id}`);
-      document.getElementById("agentModal").classList.add("open");
-    }
-
-    async function doAgentLogin() {
-      const r = await fetch("/api/agent/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          agent_id: document.getElementById("agLoginId").value.trim().toUpperCase(),
-          password: document.getElementById("agLoginPw").value,
-        }),
-      });
-      const d = await r.json();
-      if (!r.ok) return showToast(d.detail || "Agent login failed");
-      AGENT_SESSION = d.agent_session;
-      AGENT_USER = d.agent;
-      localStorage.setItem("aag_agent_session", AGENT_SESSION);
-      localStorage.setItem("aag_agent_user", JSON.stringify(AGENT_USER));
-      closeModal("agentModal");
-      syncAuthUi();
-      showToast(`Agent Portal Unlocked: ${AGENT_USER.agent_id} (${AGENT_USER.full_name})`);
-    }
-
-    function logoutAgent() {
-      AGENT_SESSION = "";
-      AGENT_USER = null;
-      localStorage.removeItem("aag_agent_session");
-      localStorage.removeItem("aag_agent_user");
-      syncAuthUi();
-      showToast("Signed out of Agent Portal.");
-    }
-
-    function syncAuthUi() {
-      const cBtn = document.getElementById("btnClientAuth");
-      cBtn.textContent = CLIENT_USER ? `👤 ${CLIENT_USER.full_name}` : "Continue with Google / Client Login";
-      const aBtn = document.getElementById("btnAgentAuth");
-      const ban = document.getElementById("agentBanner");
-      if (AGENT_USER) {
-        aBtn.textContent = `🔒 Agent: ${AGENT_USER.agent_id}`;
-        document.getElementById("agentBannerInfo").textContent = `🔒 Agent Mode Active: ${AGENT_USER.agent_id} (${AGENT_USER.full_name})`;
-        ban.classList.add("show");
-      } else {
-        aBtn.textContent = "🔒 Agent Portal Login";
-        ban.classList.remove("show");
-      }
-    }
-
-    // ---------- MY BOOKINGS & INQUIRIES ----------
-    function openMyBookings() {
-      document.getElementById("bookingsModal").classList.add("open");
-      loadMyBookings();
-    }
-
+    // ---------- SEARCH BOOKINGS & INQUIRIES ----------
+    function openBookingsModal() { document.getElementById("bookingsModal").classList.add("open"); loadMyBookings(); }
     async function loadMyBookings() {
-      const hdrs = {};
-      if (CLIENT_TOKEN) hdrs["Authorization"] = "Bearer " + CLIENT_TOKEN;
-      if (AGENT_SESSION) hdrs["X-Agent-Session"] = AGENT_SESSION;
-      const phone = document.getElementById("lookupPhone").value.trim();
-      const r = await fetch("/api/bookings/my?phone=" + encodeURIComponent(phone), { headers: hdrs });
+      const hdrs = CLIENT_TOKEN ? { Authorization: "Bearer " + CLIENT_TOKEN } : {};
+      const q = document.getElementById("bkQuery").value.trim();
+      const r = await fetch("/api/bookings/my?query=" + encodeURIComponent(q), { headers: hdrs });
       const d = await r.json();
       const rows = d.bookings || [];
-      const wrap = document.getElementById("myBookingsList");
-      if (!rows.length) {
-        wrap.innerHTML = `<div style="text-align:center; color:var(--muted); padding:20px;">No bookings found yet. Sign in or enter your WhatsApp number above to look up a booking.</div>`;
-        return;
-      }
-      wrap.innerHTML = rows.map(b => `
-        <div style="border:1px solid #cbd5e1; border-radius:10px; padding:12px; margin-bottom:9px; font-size:12.5px;">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong style="color:var(--navy);">${esc(b.booking_ref)} &bull; ${esc(b.airline)} (${esc(b.route)})</strong>
-            <span class="pill p-green">${esc(b.status)}</span>
-          </div>
-          <div style="color:var(--muted); margin-top:4px;">Date: ${esc(b.travel_date)} &bull; Family: ${esc(b.fare_family)} &bull; Payment: ${esc(b.payment_method)} ${b.payment_tid ? `(TID: ${esc(b.payment_tid)})` : ""}</div>
-          <div style="font-weight:800; color:var(--blue); margin-top:4px;">PKR ${Number(b.total_price_pkr).toLocaleString()}</div>
-        </div>
-      `).join("");
+      document.getElementById("bkList").innerHTML = rows.length
+        ? rows.map(b => `<div class="f-card" style="padding:12px; font-size:12.5px;"><strong>${esc(b.booking_ref)} &bull; ${esc(b.airline)} (${esc(b.route)})</strong> <span class="tag t-green">${esc(b.status)}</span><div style="color:var(--muted); margin-top:4px;">Date: ${esc(b.travel_date)} &bull; ${esc(b.payment_method)} ${b.payment_tid ? `(TID: ${esc(b.payment_tid)})` : ""} &bull; <b>${fmtPrice(b.total_price_pkr)}</b></div></div>`).join("")
+        : `<div style="text-align:center; color:var(--muted); padding:20px;">No bookings found. Sign in or search using your Booking Ref / WhatsApp number.</div>`;
     }
 
     async function submitInquiry(kind) {
-      const isUmrah = kind === "Umrah";
-      const full_name = document.getElementById(isUmrah ? "umName" : "vsName").value.trim();
-      const phone = document.getElementById(isUmrah ? "umPhone" : "vsPhone").value.trim();
-      const details = document.getElementById(isUmrah ? "umTier" : "vsCountry").value;
-      const travel_date = document.getElementById(isUmrah ? "umDate" : "vsDate").value;
-      if (!full_name || !phone) return showToast("Enter your Name and WhatsApp/Mobile");
+      const map = { Umrah: ["umName", "umPhone", "umPkg", "umDate"], Visa: ["vsName", "vsPhone", "vsCountry", "vsDate"], "Holiday Package": ["pkName", "pkPhone", "pkDest", "pkDate"] };
+      const [nId, pId, dId, tId] = map[kind];
+      const full_name = document.getElementById(nId).value.trim();
+      const phone = document.getElementById(pId).value.trim();
+      if (!full_name || !phone) return showToast("Enter your Full Name and WhatsApp/Mobile");
       const r = await fetch("/api/inquiries", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ inquiry_type: kind, full_name, phone, details, travel_date }),
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ inquiry_type: kind, full_name, phone, details: document.getElementById(dId).value, travel_date: document.getElementById(tId).value }),
       });
       const d = await r.json();
       if (!r.ok) return showToast(d.detail || "Error");
@@ -1235,9 +1249,20 @@
     }
 
     // Boot
-    initDates();
-    syncAuthUi();
-    loadPublicConfig();
+    const today = new Date();
+    const depDef = new Date(today.getTime() + 7 * 86400000).toISOString().split("T")[0];
+    const retDef = new Date(today.getTime() + 14 * 86400000).toISOString().split("T")[0];
+    setDateValue("depart", depDef);
+    setDateValue("return", retDef);
+    syncUserUi();
+    loadConfig();
+
+    // Auto-prefill SEO /tickets/lahore-to-dubai URLs
+    const slug = window.location.pathname.toLowerCase();
+    if (slug.includes("lahore-to-dubai")) { document.getElementById("fOrigin").value = "LHE"; document.getElementById("fDest").value = "DXB"; }
+    else if (slug.includes("lahore-to-jeddah")) { document.getElementById("fOrigin").value = "LHE"; document.getElementById("fDest").value = "JED"; }
+    else if (slug.includes("lahore-to-riyadh")) { document.getElementById("fOrigin").value = "LHE"; document.getElementById("fDest").value = "RUH"; }
+    else if (slug.includes("islamabad-to-london")) { document.getElementById("fOrigin").value = "ISB"; document.getElementById("fDest").value = "LHR"; }
   </script>
 </body>
 </html>
