@@ -159,7 +159,12 @@ def _bridge_headers() -> dict[str, str]:
 
 
 # ==================== PAGES, SEO ROUTES & STATIC ====================
-@app.get("/", response_class=HTMLResponse)
+@app.api_route("/health", methods=["GET", "HEAD"])
+def health_check():
+    return {"status": "ok"}
+
+
+@app.api_route("/", methods=["GET", "HEAD"], response_class=HTMLResponse)
 @app.get("/tickets/{route_slug}", response_class=HTMLResponse)
 def home_page(route_slug: Optional[str] = None):
     """Serve Flyvex B2C homepage and SEO popular route landing URLs (/tickets/lahore-to-jeddah, etc.)."""
